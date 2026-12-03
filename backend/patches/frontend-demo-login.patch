@@ -1,0 +1,16 @@
+--- a/src/services/endpoints/authService.ts	2026-12-02 11:21:34.487775474 +0200
++++ b/src/services/endpoints/authService.ts	2026-12-02 11:21:34.488283244 +0200
+@@ -44,6 +44,13 @@
+ }
+ 
+ export async function loginAsDemoRole(role: UserRole): Promise<LoginResponse> {
++  if (!USE_MOCKS) {
++    // Real backend: sign in with the seeded demo account so the JWT is genuine.
++    return apiRequest<LoginResponse, LoginRequest>("/api/auth/login", {
++      method: "POST",
++      body: { email: DEMO_USERS[role].email, password: "masar-demo-2026" },
++    });
++  }
+   await simulateMockDelay(120);
+   return buildMockLoginResponse(role);
+ }

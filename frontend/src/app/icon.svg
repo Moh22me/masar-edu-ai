@@ -1,0 +1,31 @@
+<svg width="40" height="40" viewBox="0 0 40 40" fill="none" xmlns="http://www.w3.org/2000/svg">
+  <defs>
+    <linearGradient id="bg" x1="4" y1="2" x2="36" y2="38" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#071926" />
+      <stop offset="60%" stop-color="#0C2638" />
+      <stop offset="100%" stop-color="#0B3340" />
+    </linearGradient>
+    <linearGradient id="path" x1="8" y1="30" x2="31" y2="11" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#0D9488" />
+      <stop offset="52%" stop-color="#20D0C0" />
+      <stop offset="100%" stop-color="#38C8D8" />
+    </linearGradient>
+    <radialGradient id="glow" cx="0" cy="0" r="1" gradientUnits="userSpaceOnUse" gradientTransform="translate(29.5 11.5) rotate(90) scale(11)">
+      <stop offset="0%" stop-color="#38C8D8" stop-opacity="0.45" />
+      <stop offset="55%" stop-color="#20D0C0" stop-opacity="0.14" />
+      <stop offset="100%" stop-color="#20D0C0" stop-opacity="0" />
+    </radialGradient>
+    <linearGradient id="rim" x1="4" y1="2" x2="36" y2="38" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#38C8D8" stop-opacity="0.55" />
+      <stop offset="50%" stop-color="#20D0C0" stop-opacity="0.22" />
+      <stop offset="100%" stop-color="#0D9488" stop-opacity="0.45" />
+    </linearGradient>
+  </defs>
+  <rect x="1.25" y="1.25" width="37.5" height="37.5" rx="11" fill="url(#bg)" stroke="url(#rim)" stroke-width="1.25" />
+  <circle cx="29.5" cy="11.5" r="10.5" fill="url(#glow)" />
+  <path d="M9 29.5C11.4 22.8 13.1 17 15.6 17C18 17 18.7 25.2 21.3 25.2C23.8 25.2 26 19.6 28.8 13.6" stroke="#20D0C0" stroke-opacity="0.24" stroke-width="5.2" stroke-linecap="round" stroke-linejoin="round" />
+  <path d="M9 29.5C11.4 22.8 13.1 17 15.6 17C18 17 18.7 25.2 21.3 25.2C23.8 25.2 26 19.6 28.8 13.6" stroke="url(#path)" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" />
+  <circle cx="9" cy="29.5" r="1.9" fill="#0D9488" stroke="#E8F4F8" stroke-width="0.9" />
+  <path d="M29.8 6.4L30.95 9.85L34.4 11L30.95 12.15L29.8 15.6L28.65 12.15L25.2 11L28.65 9.85L29.8 6.4Z" fill="#E8F4F8" />
+  <circle cx="29.8" cy="11" r="1.35" fill="#38C8D8" />
+</svg>

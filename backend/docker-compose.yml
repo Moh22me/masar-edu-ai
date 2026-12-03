@@ -1,0 +1,11 @@
+services:
+  api:
+    build: .
+    ports: ["8000:8000"]
+    environment:
+      DATABASE_URL: sqlite:////data/masar.db
+      SECRET_KEY: ${SECRET_KEY:-change-me}
+      AUTO_SEED_DEMO: "true"
+    volumes: ["masar-data:/data"]
+volumes:
+  masar-data:

@@ -1,0 +1,4 @@
+id,full_name,email,password,role,department,title,academic_year,gpa,credits_completed,credits_remaining
+stu-2024-1001,Ahmed Example,ahmed.example@uni.edu.eg,ChangeMe123,student,Computer Science,Level 3 Student,3,2.8,84,48
+lec-301,Dr. Example Lecturer,lecturer.example@uni.edu.eg,ChangeMe123,lecturer,Computer Science,Course Lecturer,,,,
+adv-301,Dr. Example Advisor,advisor.example@uni.edu.eg,ChangeMe123,advisor,Computer Science,Academic Advisor,,,,

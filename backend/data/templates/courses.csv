@@ -1,0 +1,4 @@
+code,name,department,is_once_a_year,credits,lecturer_id,prerequisite_codes
+CS 101,Intro to Programming,Computer Science,false,3,lec-301,
+CS 201,Data Structures,Computer Science,false,3,lec-301,CS 101
+CS 301,Algorithms,Computer Science,true,3,lec-301,CS 201
