@@ -297,7 +297,7 @@ export function LecturerAttendancePanel() {
                 >
                   {sessions.map((s) => (
                     <option key={s.id} value={s.id}>
-                      {s.course_code} · {s.status.toUpperCase()} · {s.created_at.slice(0, 16)}
+                      {s.course_code} · {tr(s.status.toUpperCase())} · {s.created_at.slice(0, 16)}
                     </option>
                   ))}
                 </select>
@@ -319,7 +319,7 @@ export function LecturerAttendancePanel() {
                   >
                     {courses.map((c) => (
                       <option key={c.id} value={c.id}>
-                        {c.code} — {tr(c.name)} ({c.enrolled_count} enrolled)
+                        {c.code} — {tr(c.name)} ({c.enrolled_count} {tr("enrolled")})
                       </option>
                     ))}
                   </select>
@@ -330,7 +330,7 @@ export function LecturerAttendancePanel() {
                     htmlFor="att-interval"
                     className="block text-xs font-semibold text-masar-muted"
                   >
-                    QR Refresh Interval ({qrIntervalSeconds}s)
+                    {tr("QR Refresh Interval")} ({qrIntervalSeconds}s)
                   </label>
                   <input
                     id="att-interval"
@@ -356,7 +356,7 @@ export function LecturerAttendancePanel() {
                     htmlFor="att-radius"
                     className="text-xs font-semibold text-masar-muted"
                   >
-                    Geofence Radius ({radiusMeters} meters)
+                    {tr("Geofence Radius")} ({radiusMeters} {tr("meters")})
                   </label>
                   <span className="text-xs font-medium text-masar-primary">{tr("Allowed: 50m – 80m")}</span>
                 </div>
@@ -385,7 +385,7 @@ export function LecturerAttendancePanel() {
                     className="inline-flex items-center gap-1.5 rounded-full border border-masar-primary/40 bg-white px-3.5 py-1.5 text-xs font-semibold text-masar-primary transition-colors hover:bg-teal-50 disabled:opacity-50"
                   >
                     <LocateFixed className="h-3.5 w-3.5" aria-hidden="true" />
-                    <span>{isCapturingGeo ? "Locating..." : "Capture Current Location"}</span>
+                    <span>{isCapturingGeo ? tr("Locating...") : tr("Capture Current Location")}</span>
                   </button>
                 </div>
 
@@ -432,7 +432,7 @@ export function LecturerAttendancePanel() {
                   className="teal-gradient-bg inline-flex items-center gap-2 rounded-full px-6 py-2.5 text-sm font-semibold text-white disabled:opacity-60"
                 >
                   <Radio className="h-4 w-4" aria-hidden="true" />
-                  <span>{isCreating ? "Opening..." : "Open Attendance Session"}</span>
+                  <span>{isCreating ? tr("Opening...") : tr("Open Attendance Session")}</span>
                 </button>
 
                 {activeSession && activeSession.status === "active" ? (
@@ -470,26 +470,26 @@ export function LecturerAttendancePanel() {
             <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
               <StatCard
                 label={tr("Session Status")}
-                value={activeSession.status === "active" ? "Active" : "Closed"}
-                sublabel={`${activeSession.course_code} · ${activeSession.radius_meters}m geofence`}
+                value={activeSession.status === "active" ? tr("Active") : tr("Closed")}
+                sublabel={`${activeSession.course_code} · ${activeSession.radius_meters} ${tr("m geofence")}`}
                 icon={<Clock className="h-5 w-5" />}
               />
               <StatCard
                 label={tr("Present")}
                 value={presentCount}
-                sublabel="Verified inside geofence or confirmed"
+                sublabel={tr("Verified inside geofence or confirmed")}
                 icon={<CheckCircle2 className="h-5 w-5" />}
               />
               <StatCard
                 label={tr("Provisional")}
                 value={provisionalCount}
-                sublabel="Pending lecturer confirmation"
+                sublabel={tr("Pending lecturer confirmation")}
                 icon={<ShieldAlert className="h-5 w-5" />}
               />
               <StatCard
                 label={tr("Total Scanned")}
                 value={records.length}
-                sublabel={`${absentCount} rejected / absent`}
+                sublabel={`${absentCount} ${tr("rejected / absent")}`}
                 icon={<Users className="h-5 w-5" />}
               />
             </div>
@@ -500,7 +500,7 @@ export function LecturerAttendancePanel() {
                 <div>
                   <h3 className="font-heading text-lg font-semibold text-masar-text">{tr("Provisional Attendance Review Queue")}</h3>
                   <p className="text-sm text-masar-muted">
-                    Students outside the {activeSession.radius_meters}m radius or without location permission require lecturer review.
+                    {tr("Students outside the")} {activeSession.radius_meters}{tr("m radius or without location permission require lecturer review.")}
                   </p>
                 </div>
                 <AttendanceStatusBadge status="Provisional" />
@@ -518,7 +518,7 @@ export function LecturerAttendancePanel() {
                       <div className="space-y-1">
                         <div className="flex flex-wrap items-center gap-2">
                           <span className="font-semibold text-masar-text">
-                            {rec.student_name}
+                            {tr(rec.student_name)}
                           </span>
                           <span className="text-xs text-masar-muted">
                             ({rec.student_email})
@@ -526,8 +526,8 @@ export function LecturerAttendancePanel() {
                         </div>
                         <p className="text-xs text-masar-muted">
                           {rec.distance_meters !== null
-                            ? `Measured distance: ${rec.distance_meters}m (radius limit: ${activeSession.radius_meters}m)`
-                            : `Location permission: ${rec.location_permission}`}
+                            ? `${tr("Measured distance:")} ${rec.distance_meters}m ${tr("(radius limit:")} ${activeSession.radius_meters}m)`
+                            : `${tr("Location permission:")} ${tr(rec.location_permission)}`}
                         </p>
                       </div>
 
@@ -591,7 +591,7 @@ export function LecturerAttendancePanel() {
                       {records.map((rec) => (
                         <tr key={rec.id} className="hover:bg-masar-card-elevated/50">
                           <td className="py-3 pe-4">
-                            <p className="font-semibold text-masar-text">{rec.student_name}</p>
+                            <p className="font-semibold text-masar-text">{tr(rec.student_name)}</p>
                             <p className="text-xs text-masar-muted">{rec.student_email}</p>
                           </td>
                           <td className="py-3 pe-4">
@@ -601,7 +601,7 @@ export function LecturerAttendancePanel() {
                             {rec.distance_meters !== null ? `${rec.distance_meters} m` : "—"}
                           </td>
                           <td className="py-3 pe-4 text-xs capitalize text-masar-muted">
-                            {rec.location_permission}
+                            {tr(rec.location_permission)}
                           </td>
                           <td className="py-3 text-xs text-masar-muted">
                             {new Date(rec.scanned_at).toLocaleString()}

@@ -19,13 +19,13 @@ export function QuizAnalyticsPanel({ analytics }: QuizAnalyticsPanelProps) {
         <StatCard
           label={tr("Students Submitted")}
           value={analytics.submission_count}
-          sublabel={`Out of ${analytics.enrolled_count} enrolled`}
+          sublabel={`${tr("Out of")} ${analytics.enrolled_count} ${tr("enrolled")}`}
           icon={<Users className="h-5 w-5" />}
         />
         <StatCard
           label={tr("Average Score")}
           value={`${analytics.average_percentage}%`}
-          sublabel={`${analytics.average_score} pts mean`}
+          sublabel={`${analytics.average_score} ${tr("pts mean")}`}
           icon={<Award className="h-5 w-5" />}
         />
         <StatCard

@@ -127,7 +127,7 @@ export function AdminDashboardWorkspace() {
           >
             {availableTerms.map((term) => (
               <option key={term} value={term}>
-                {term}
+                {tr(term)}
               </option>
             ))}
           </select>
@@ -279,10 +279,10 @@ export function AdminDashboardWorkspace() {
                               </div>
                             </td>
                             <td className="max-w-xs px-4 py-3.5 align-top text-xs leading-relaxed text-masar-muted">
-                              {row.impact_reason}
+                              {tr(row.impact_reason)}
                             </td>
                             <td className="max-w-xs px-4 py-3.5 align-top text-xs font-medium leading-relaxed text-masar-text">
-                              {row.recommended_decision}
+                              {tr(row.recommended_decision)}
                             </td>
                           </tr>
                         ))}

@@ -63,7 +63,7 @@ export function AdvisorMessageCard({
             <ShieldAlert className="h-4 w-4 shrink-0" aria-hidden="true" />
             <span>{tr("Outside Approved University Bylaws — Escalation Recommended")}</span>
           </div>
-          <FormattedAnswer text={response.answer} />
+          <FormattedAnswer text={tr(response.answer)} />
           {response.refusal_escalation ? (
             <p className="border-t border-risk-medium/25 pt-2 text-xs font-medium text-masar-text">
               Next Step: {response.refusal_escalation}
@@ -71,7 +71,7 @@ export function AdvisorMessageCard({
           ) : null}
         </div>
       ) : (
-        <FormattedAnswer text={response.answer} />
+        <FormattedAnswer text={tr(response.answer)} />
       )}
 
       {/* Impact Summary Card (for "What if I fail?" queries) */}
@@ -163,7 +163,7 @@ export function AdvisorMessageCard({
                 >
                   <FileText className="h-3 w-3 shrink-0" aria-hidden="true" />
                   <span>
-                    {tr(source.document_title)} · Page {source.page_number}
+                    {tr(source.document_title)} · {tr("Page")} {source.page_number}
                   </span>
                 </button>
               );
@@ -195,7 +195,7 @@ export function AdvisorMessageCard({
               className="inline-flex items-center gap-1 rounded-full border border-violet-200 bg-violet-50/70 px-3 py-1 text-[11px] font-medium text-violet-700 transition-colors hover:border-violet-400 hover:bg-violet-100/70"
             >
               <Sparkles className="h-3 w-3" aria-hidden="true" />
-              <span>{prompt}</span>
+              <span>{tr(prompt)}</span>
             </button>
           ))}
         </div>

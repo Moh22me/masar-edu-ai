@@ -101,7 +101,7 @@ export function AdminChartsGrid({
               <Area
                 type="monotone"
                 dataKey="medium_risk"
-                name="Medium Risk"
+                name={tr("Medium Risk")}
                 stroke="#FFB547"
                 strokeWidth={2}
                 fillOpacity={1}
@@ -110,7 +110,7 @@ export function AdminChartsGrid({
               <Area
                 type="monotone"
                 dataKey="high_risk"
-                name="High Risk"
+                name={tr("High Risk")}
                 stroke="#FF6B6B"
                 strokeWidth={2.5}
                 fillOpacity={1}
@@ -149,15 +149,15 @@ export function AdminChartsGrid({
                 cursor={{ fill: "rgba(32, 208, 192, 0.08)" }}
               />
               <Legend wrapperStyle={{ fontSize: "12px", color: "var(--chart-axis)" }} />
-              <Bar dataKey="high" name="High" stackId="dept" fill="#FF6B6B" radius={[0, 0, 0, 0]} />
+              <Bar dataKey="high" name={tr("High")} stackId="dept" fill="#FF6B6B" radius={[0, 0, 0, 0]} />
               <Bar
                 dataKey="medium"
-                name="Medium"
+                name={tr("Medium")}
                 stackId="dept"
                 fill="#FFB547"
                 radius={[0, 0, 0, 0]}
               />
-              <Bar dataKey="low" name="Low" stackId="dept" fill="#4ADE9B" radius={[6, 6, 0, 0]} />
+              <Bar dataKey="low" name={tr("Low")} stackId="dept" fill="#4ADE9B" radius={[6, 6, 0, 0]} />
             </BarChart>
           </ResponsiveContainer>
         </div>

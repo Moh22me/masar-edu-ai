@@ -1,6 +1,6 @@
 const puppeteer=require('puppeteer-core');
 const BASE=process.env.BASE||'http://127.0.0.1:3101';
-const plan=[["Mona Abdelrahman","/interventions"],["Hisham El-Gamal","/admin"],["Tarek Mansour","/quizzes"],["Tarek Mansour","/attendance"],["Youssef El-Sayed","/advisor"],[null,"/login"],[null,"/risk"],[null,"/"]];
+const plan=[["\u062f. \u0645\u0646\u0649 \u0639\u0628\u062f \u0627\u0644\u0631\u062d\u0645\u0646","/interventions"],["\u0623.\u062f. \u0647\u0634\u0627\u0645 \u0627\u0644\u062c\u0645\u0644","/admin"],["\u062f. \u0637\u0627\u0631\u0642 \u0645\u0646\u0635\u0648\u0631","/quizzes"],["\u062f. \u0637\u0627\u0631\u0642 \u0645\u0646\u0635\u0648\u0631","/attendance"],["\u064a\u0648\u0633\u0641 \u0627\u0644\u0633\u064a\u062f","/advisor"],[null,"/login"],[null,"/risk"],[null,"/"]];
 const OK=/^(SHAP|LMS|GPA|RAG|XGBoost|FastAPI|Streamlit|PDF|CSV|QR|API|JWT|Masar|EDU|FCI|ZU|AI|ML|CS\s?\d+|MA\s?\d+|STU-[\w-]+|HE|TM|HA|YN|LWT|[A-Z]{2,3})$/;
 (async()=>{
  const b=await puppeteer.launch({executablePath:'/usr/bin/google-chrome',headless:'new',args:['--no-sandbox']});

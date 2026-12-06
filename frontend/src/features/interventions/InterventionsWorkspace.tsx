@@ -349,7 +349,7 @@ export function InterventionsWorkspace() {
                         </p>
                         {item.status === "rejected" && item.rejection_reason ? (
                           <p className="rounded-lg border border-risk-high/30 bg-risk-high/10 px-2.5 py-1.5 text-[11px] text-risk-high">
-                            <strong>{tr("Reason:")}</strong> {item.rejection_reason}
+                            <strong>{tr("Reason:")}</strong> {tr(item.rejection_reason)}
                           </p>
                         ) : null}
                       </td>
@@ -368,20 +368,20 @@ export function InterventionsWorkspace() {
                         <div className="text-xs">
                           {item.risk_after !== null ? (
                             <span className="inline-flex items-center gap-1 font-heading font-semibold text-risk-low">
-                              <span>Risk {item.risk_before}</span>
+                              <span>{tr("Risk")} {item.risk_before}</span>
                               <ArrowRight className="h-3 w-3 rtl:rotate-180" aria-hidden="true" />
                               <span>{item.risk_after}</span>
                             </span>
                           ) : (
                             <span className="text-masar-muted">
-                              Baseline Risk {item.risk_before}
+                              {tr("Baseline Risk")} {item.risk_before}
                             </span>
                           )}
                         </div>
 
                         {lastAudit ? (
                           <p className="text-[11px] text-masar-muted">
-                            By {lastAudit.actor_name}
+                            {tr("By")} {tr(lastAudit.actor_name)}
                           </p>
                         ) : null}
                       </td>
@@ -398,7 +398,7 @@ export function InterventionsWorkspace() {
                                 className="inline-flex items-center gap-1.5 rounded-xl border border-masar-primary/45 bg-masar-primary/15 px-3 py-1.5 text-xs font-semibold text-masar-primary transition-colors hover:bg-masar-primary/25 disabled:opacity-60"
                               >
                                 <CheckCircle2 className="h-3.5 w-3.5" aria-hidden="true" />
-                                <span>{isBusy ? "Saving..." : "Approve"}</span>
+                                <span>{isBusy ? tr("Saving...") : tr("Approve")}</span>
                               </button>
 
                               <button
@@ -441,7 +441,7 @@ export function InterventionsWorkspace() {
                             className="inline-flex items-center gap-1.5 rounded-xl border border-masar-border bg-masar-card px-3 py-1.5 text-xs font-medium text-masar-muted transition-colors hover:border-masar-primary/45 hover:text-masar-text"
                           >
                             <History className="h-3.5 w-3.5" aria-hidden="true" />
-                            <span>Audit ({item.audit_log.length})</span>
+                            <span>{tr("Audit")} ({item.audit_log.length})</span>
                           </button>
                         </div>
                       </td>

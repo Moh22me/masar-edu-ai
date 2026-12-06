@@ -62,8 +62,8 @@ export function AdvisorChatWorkspace() {
   const scopedStudentId = user?.role === "student" ? user.id : "stu-2023-0412";
   const scopedLabel =
     user?.role === "student"
-      ? `Scoped to your student profile (${tr(user.full_name)})`
-      : "Previewing student profile (Youssef El-Sayed · Level 4)";
+      ? `${tr("Scoped to your student profile")} (${tr(user.full_name)})`
+      : tr("Previewing student profile (Youssef El-Sayed · Level 4)");
 
   const [messages, setMessages] = useState<readonly ChatThreadMessage[]>([WELCOME_MESSAGE]);
   const [input, setInput] = useState<string>("");
@@ -292,7 +292,7 @@ export function AdvisorChatWorkspace() {
                 onClick={() => void askQuestion(prompt)}
                 className="rounded-full border border-masar-border bg-masar-card/90 px-3 py-1 text-xs text-masar-text transition-colors hover:border-masar-primary/50 hover:text-masar-primary disabled:opacity-50"
               >
-                {prompt}
+                {tr(prompt)}
               </button>
             ))}
           </div>
