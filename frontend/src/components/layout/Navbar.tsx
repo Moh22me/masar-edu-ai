@@ -155,7 +155,7 @@ export function Navbar() {
             className="inline-flex items-center gap-1.5 rounded-full border border-masar-border bg-white px-3 py-1.5 text-[11px] font-bold uppercase tracking-wide text-masar-text transition-colors hover:border-masar-primary/50 hover:text-masar-primary"
           >
             <Languages className="h-3.5 w-3.5 text-masar-primary" aria-hidden="true" />
-            <span>{locale === "en" ? "EN" : "ع"}</span>
+            <span>{locale === "en" ? tr("العربية") : "English"}</span>
           </button>
 
           <ThemeToggle />
@@ -208,7 +208,7 @@ export function Navbar() {
             className="inline-flex items-center gap-1 rounded-full border border-masar-border bg-white px-2.5 py-1.5 text-[11px] font-bold uppercase text-masar-text"
           >
             <Languages className="h-3.5 w-3.5 text-masar-primary" aria-hidden="true" />
-            <span>{locale === "en" ? "EN" : "ع"}</span>
+            <span>{locale === "en" ? tr("العربية") : "English"}</span>
           </button>
 
           <ThemeToggle />
