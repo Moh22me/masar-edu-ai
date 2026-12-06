@@ -91,8 +91,9 @@ export function Navbar() {
 
   return (
     <header className="sticky top-0 z-50 border-b border-masar-border/80 bg-white/85 backdrop-blur-xl">
-      <div className="mx-auto flex h-16 max-w-7xl items-center justify-between gap-4 px-4 sm:px-6 lg:px-8">
-        {/* Brand */}
+      <div className="mx-auto flex h-16 max-w-7xl 2xl:max-w-[1680px] items-center justify-between gap-3 px-4 sm:px-6 lg:px-8">
+        {/* Brand + primary nav travel together so the bar never splits its own edges */}
+        <div className="flex min-w-0 items-center gap-3 xl:gap-5">
         <Link
           href="/"
           className="group flex shrink-0 items-center gap-2.5 rounded-xl focus-visible:outline-none"
@@ -111,7 +112,7 @@ export function Navbar() {
         {/* Desktop navigation */}
         <nav
           aria-label="Primary navigation"
-          className="hidden min-w-0 items-center gap-0.5 rounded-full border border-masar-border/80 bg-masar-card-elevated/60 p-1 lg:flex"
+          className="hidden min-w-0 items-center gap-0 rounded-full border border-masar-border/80 bg-masar-card-elevated/60 p-1 lg:flex"
         >
           {visibleRoutes.map((route) => {
             const isActive = isRouteActive(route.href);
@@ -123,7 +124,7 @@ export function Navbar() {
                 href={route.href}
                 aria-current={isActive ? "page" : undefined}
                 className={cn(
-                  "group relative inline-flex items-center gap-1.5 whitespace-nowrap rounded-full px-3 py-1.5 text-[13px] font-semibold transition-all xl:px-3.5",
+                  "group relative inline-flex items-center gap-1.5 whitespace-nowrap rounded-full px-2.5 py-1.5 text-[13px] font-semibold transition-all xl:px-3.5",
                   isActive
                     ? "teal-gradient-bg text-white"
                     : "text-masar-muted hover:bg-white hover:text-masar-text hover:shadow-xs",
@@ -143,6 +144,7 @@ export function Navbar() {
             );
           })}
         </nav>
+        </div>
 
         {/* Desktop controls */}
         <div className="hidden shrink-0 items-center gap-2 md:flex">

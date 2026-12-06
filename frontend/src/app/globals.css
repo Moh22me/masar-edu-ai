@@ -683,10 +683,10 @@
   background-repeat: no-repeat;
   background-position: right -4% top -14%;
   background-size: clamp(760px, 96vw, 1400px);
-  opacity: 0.95;
+  opacity: 0.6;
   mix-blend-mode: screen;
-  -webkit-mask-image: radial-gradient(ellipse 74% 68% at 74% 28%, #000 44%, rgba(0, 0, 0, 0.66) 68%, transparent 92%);
-  mask-image: radial-gradient(ellipse 74% 68% at 74% 28%, #000 44%, rgba(0, 0, 0, 0.66) 68%, transparent 92%);
+  -webkit-mask-image: radial-gradient(ellipse 76% 50% at 76% 8%, #000 20%, rgba(0, 0, 0, 0.5) 54%, transparent 86%);
+  mask-image: radial-gradient(ellipse 76% 50% at 76% 8%, #000 20%, rgba(0, 0, 0, 0.5) 54%, transparent 86%);
 }
 
 :root[data-theme="light"] .masar-brain-field {
@@ -697,7 +697,7 @@
 @media (max-width: 640px) {
   .masar-brain-field {
     background-position: right -34% top -6%;
-    background-size: 720px;
-    opacity: 0.3;
+    background-size: 640px;
+    opacity: 0.24;
   }
 }

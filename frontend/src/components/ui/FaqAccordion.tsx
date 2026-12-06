@@ -4,6 +4,7 @@ import { useState } from "react";
 import { ChevronDown } from "lucide-react";
 import { cn } from "@/lib/cn";
 import { GlassCard } from "./GlassCard";
+import { useLanguage } from "@/i18n/LanguageContext";
 
 export interface FaqItem {
   readonly id: string;
@@ -20,10 +21,12 @@ export interface FaqAccordionProps {
 
 export function FaqAccordion({
   items,
-  title = "Quick Answers",
+  title,
   defaultOpenId,
   className,
 }: FaqAccordionProps) {
+  const { t } = useLanguage();
+  const heading = title ?? t.faq.title;
   const [openId, setOpenId] = useState<string | null>(defaultOpenId ?? null);
 
   const handleToggle = (id: string) => {
@@ -31,10 +34,10 @@ export function FaqAccordion({
   };
 
   return (
-    <section className={cn("w-full space-y-4", className)} aria-label={title}>
-      {title ? (
+    <section className={cn("w-full space-y-4", className)} aria-label={heading}>
+      {heading ? (
         <h2 className="font-heading text-xl font-semibold text-masar-text text-start">
-          {title}
+          {heading}
         </h2>
       ) : null}
 

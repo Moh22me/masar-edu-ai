@@ -15,7 +15,7 @@ export function Footer() {
 
   return (
     <footer className="mt-16 border-t border-masar-border/80 bg-white/70">
-      <div className="mx-auto max-w-7xl px-4 py-10 sm:px-6 lg:px-8">
+      <div className="mx-auto max-w-7xl 2xl:max-w-[1680px] px-4 py-10 sm:px-6 lg:px-8">
         <div className="flex flex-col gap-8 md:flex-row md:items-start md:justify-between">
           <div className="max-w-sm space-y-3">
             <div className="group flex items-center gap-2.5">

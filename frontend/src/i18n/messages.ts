@@ -34,6 +34,9 @@ export interface Messages {
     readonly guardRestrictedBodySuffix: string;
     readonly guardRestrictedCta: string;
   };
+  readonly faq: {
+    readonly title: string;
+  };
   readonly landing: {
     readonly eyebrow: string;
     readonly title: string;
@@ -184,6 +187,7 @@ export interface Messages {
 
 export const MESSAGES: Record<Locale, Messages> = {
   en: {
+    faq: { title: "Quick Answers" },
     nav: {
       brandSub: "Student Success AI",
       home: "Home",
@@ -460,6 +464,7 @@ export const MESSAGES: Record<Locale, Messages> = {
     },
   },
   ar: {
+    faq: { title: "إجابات سريعة" },
     nav: {
       brandSub: "الذكاء الاصطناعي لنجاح الطلاب",
       home: "الرئيسية",

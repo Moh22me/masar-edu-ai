@@ -20,7 +20,7 @@ export default function AiLabPage() {
   const capabilities = t.landing.modules.slice(0, 3);
 
   return (
-    <main className="mx-auto flex w-full max-w-7xl flex-col gap-7 px-4 py-8 sm:px-6 sm:py-10 lg:px-8">
+    <main className="mx-auto flex w-full max-w-7xl 2xl:max-w-[1680px] flex-col gap-7 px-4 py-8 sm:px-6 sm:py-10 lg:px-8">
       <section className="ink-shell animate-masar-fade px-6 py-8 sm:px-10 sm:py-10">
         <div className="flex flex-col gap-6 lg:flex-row lg:items-end lg:justify-between">
           <SectionHeader
