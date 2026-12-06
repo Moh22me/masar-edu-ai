@@ -604,10 +604,10 @@
 
 :root[data-theme="dark"] .ink-shell {
   background:
-    radial-gradient(ellipse 60% 90% at 12% 0%, rgba(45, 212, 191, 0.18), transparent 60%),
-    radial-gradient(ellipse 55% 80% at 95% 10%, rgba(99, 102, 241, 0.24), transparent 62%),
-    radial-gradient(ellipse 80% 60% at 50% 120%, rgba(8, 145, 178, 0.2), transparent 70%),
-    linear-gradient(160deg, #0a1526 0%, #0b1a2e 45%, #081420 100%);
+    radial-gradient(ellipse 60% 90% at 12% 0%, rgba(45, 212, 191, 0.16), transparent 60%),
+    radial-gradient(ellipse 55% 80% at 95% 10%, rgba(99, 102, 241, 0.2), transparent 62%),
+    radial-gradient(ellipse 80% 60% at 50% 120%, rgba(8, 145, 178, 0.18), transparent 70%),
+    linear-gradient(160deg, rgba(10, 21, 38, 0.66) 0%, rgba(11, 26, 46, 0.58) 45%, rgba(8, 20, 32, 0.74) 100%);
   border: 1px solid var(--masar-border);
 }
 
@@ -681,12 +681,12 @@
   pointer-events: none;
   background-image: url("/brand/masar-brain.png");
   background-repeat: no-repeat;
-  background-position: right -8% top -12%;
-  background-size: clamp(680px, 86vw, 1320px);
-  opacity: 0.55;
+  background-position: right -4% top -14%;
+  background-size: clamp(760px, 96vw, 1400px);
+  opacity: 0.95;
   mix-blend-mode: screen;
-  -webkit-mask-image: radial-gradient(ellipse 74% 66% at 70% 30%, #000 30%, rgba(0, 0, 0, 0.55) 62%, transparent 82%);
-  mask-image: radial-gradient(ellipse 74% 66% at 70% 30%, #000 30%, rgba(0, 0, 0, 0.55) 62%, transparent 82%);
+  -webkit-mask-image: radial-gradient(ellipse 74% 68% at 74% 28%, #000 44%, rgba(0, 0, 0, 0.66) 68%, transparent 92%);
+  mask-image: radial-gradient(ellipse 74% 68% at 74% 28%, #000 44%, rgba(0, 0, 0, 0.66) 68%, transparent 92%);
 }
 
 :root[data-theme="light"] .masar-brain-field {
