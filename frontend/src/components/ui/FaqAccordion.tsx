@@ -25,7 +25,7 @@ export function FaqAccordion({
   defaultOpenId,
   className,
 }: FaqAccordionProps) {
-  const { t } = useLanguage();
+  const { t, tr } = useLanguage();
   const heading = title ?? t.faq.title;
   const [openId, setOpenId] = useState<string | null>(defaultOpenId ?? null);
 
@@ -57,7 +57,7 @@ export function FaqAccordion({
                 aria-controls={panelId}
                 className="flex w-full items-center justify-between gap-4 px-5 py-4 text-start transition-colors hover:bg-masar-card-elevated/60 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-masar-primary/60"
               >
-                <span className="font-medium text-masar-text">{item.question}</span>
+                <span className="font-medium text-masar-text">{tr(item.question)}</span>
                 <ChevronDown
                   className={cn(
                     "h-5 w-5 shrink-0 text-masar-primary transition-transform duration-200",
@@ -74,7 +74,7 @@ export function FaqAccordion({
                   aria-labelledby={buttonId}
                   className="border-t border-masar-border/80 px-5 py-4 text-sm leading-relaxed text-masar-muted text-start"
                 >
-                  {item.answer}
+                  {tr(item.answer)}
                 </div>
               ) : null}
             </GlassCard>

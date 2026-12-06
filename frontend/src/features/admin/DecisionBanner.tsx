@@ -17,6 +17,7 @@ const PLAN_CHECKLIST = [
 ] as const;
 
 export function DecisionBanner({ decision }: DecisionBannerProps) {
+  const { tr } = useLanguage();
   const { t } = useLanguage();
   const [isPlanOpen, setIsPlanOpen] = useState<boolean>(false);
 
@@ -30,7 +31,7 @@ export function DecisionBanner({ decision }: DecisionBannerProps) {
           <div className="flex flex-wrap items-center gap-2">
             <span className="inline-flex items-center gap-1.5 text-xs font-semibold uppercase tracking-wider text-masar-primary">
               <Sparkles className="h-3.5 w-3.5" aria-hidden="true" />
-              <span>Suggested Faculty Decision</span>
+              <span>{tr("Suggested Faculty Decision")}</span>
             </span>
             <IllustrativeBadge
               variant="illustrative"
@@ -62,9 +63,7 @@ export function DecisionBanner({ decision }: DecisionBannerProps) {
 
       {isPlanOpen ? (
         <div className="space-y-2.5 rounded-xl border border-masar-border bg-masar-bg/80 p-4 text-start">
-          <p className="text-xs font-semibold uppercase tracking-wider text-masar-primary">
-            Recommended Implementation Steps (For Dean / Department Chair Approval)
-          </p>
+          <p className="text-xs font-semibold uppercase tracking-wider text-masar-primary">{tr("Recommended Implementation Steps (For Dean / Department Chair Approval)")}</p>
           <ul className="space-y-2 text-xs text-masar-text">
             {PLAN_CHECKLIST.map((step) => (
               <li key={step} className="flex items-start gap-2">

@@ -1,5 +1,8 @@
+"use client";
+
 import { CalendarClock, GitBranch, GraduationCap, type LucideIcon } from "lucide-react";
 import { FaqAccordion, GlassCard, SectionHeader, type FaqItem } from "@/components/ui";
+import { useLanguage } from "@/i18n/LanguageContext";
 
 interface ImpactExplainerCard {
   readonly id: string;
@@ -54,15 +57,16 @@ const RISK_FAQS: readonly FaqItem[] = [
 ];
 
 export function RiskExplainerAndFaq() {
+  const { tr } = useLanguage();
   return (
     <div className="space-y-12">
-      <section aria-label="Academic impact factors" className="space-y-6">
+      <section aria-label={tr("Academic impact factors")} className="space-y-6">
         <SectionHeader
           as="h2"
-          eyebrow="Academic Impact Engine"
-          title="Three factors that multiply"
-          highlight="what failing costs"
-          subtitle="Our prerequisite graph weighs every risk score against real university scheduling rules."
+          eyebrow={tr("Academic Impact Engine")}
+          title={tr("Three factors that multiply")}
+          highlight={tr("what failing costs")}
+          subtitle={tr("Our prerequisite graph weighs every risk score against real university scheduling rules.")}
         />
 
         <div className="grid gap-5 md:grid-cols-3">
@@ -77,10 +81,10 @@ export function RiskExplainerAndFaq() {
                   <Icon className="h-5 w-5" />
                 </div>
                 <h3 className="font-heading text-base font-semibold text-masar-text text-start">
-                  {card.title}
+                  {tr(card.title)}
                 </h3>
                 <p className="text-sm leading-relaxed text-masar-muted text-start">
-                  {card.description}
+                  {tr(card.description)}
                 </p>
               </GlassCard>
             );

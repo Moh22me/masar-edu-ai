@@ -13,6 +13,7 @@ import {
 } from "lucide-react";
 import { cn } from "@/lib/cn";
 import type { AdvisorChatResponse, AdvisorSource } from "@/types/api";
+import { useLanguage } from "@/i18n/LanguageContext";
 
 export interface AdvisorMessageCardProps {
   readonly response: AdvisorChatResponse;
@@ -47,6 +48,7 @@ export function AdvisorMessageCard({
   response,
   onFollowUpClick,
 }: AdvisorMessageCardProps) {
+  const { tr } = useLanguage();
   const [activeSource, setActiveSource] = useState<AdvisorSource | null>(null);
 
   return (
@@ -59,7 +61,7 @@ export function AdvisorMessageCard({
         >
           <div className="flex items-center gap-2 text-xs font-semibold text-risk-medium">
             <ShieldAlert className="h-4 w-4 shrink-0" aria-hidden="true" />
-            <span>Outside Approved University Bylaws — Escalation Recommended</span>
+            <span>{tr("Outside Approved University Bylaws — Escalation Recommended")}</span>
           </div>
           <FormattedAnswer text={response.answer} />
           {response.refusal_escalation ? (
@@ -86,7 +88,7 @@ export function AdvisorMessageCard({
             {response.impact_summary.is_once_a_year ? (
               <span className="inline-flex items-center gap-1 rounded-full border border-risk-medium/40 bg-risk-medium/15 px-2.5 py-0.5 text-[11px] font-semibold text-risk-medium">
                 <CalendarClock className="h-3 w-3" aria-hidden="true" />
-                <span>Once-a-Year Course</span>
+                <span>{tr("Once-a-Year Course")}</span>
               </span>
             ) : null}
           </div>
@@ -95,7 +97,7 @@ export function AdvisorMessageCard({
             <div className="space-y-1.5 rounded-lg border border-masar-border/80 bg-masar-bg/75 p-3">
               <p className="flex items-center gap-1.5 text-[11px] font-semibold text-risk-high">
                 <AlertTriangle className="h-3.5 w-3.5" aria-hidden="true" />
-                <span>Blocked Prerequisite Courses</span>
+                <span>{tr("Blocked Prerequisite Courses")}</span>
               </p>
               <div className="flex flex-wrap gap-1.5">
                 {response.impact_summary.blocked_courses.map((course) => (
@@ -110,9 +112,7 @@ export function AdvisorMessageCard({
             </div>
 
             <div className="space-y-1.5 rounded-lg border border-masar-border/80 bg-masar-bg/75 p-3">
-              <p className="text-[11px] font-semibold text-masar-muted">
-                Expected Graduation Delay
-              </p>
+              <p className="text-[11px] font-semibold text-masar-muted">{tr("Expected Graduation Delay")}</p>
               <p className="font-heading text-sm font-bold text-masar-text">
                 {response.impact_summary.expected_graduation_delay}
               </p>
@@ -120,9 +120,7 @@ export function AdvisorMessageCard({
           </div>
 
           <div className="space-y-1.5">
-            <p className="text-xs font-semibold text-masar-text">
-              Suggested Next-Term Registration Plan:
-            </p>
+            <p className="text-xs font-semibold text-masar-text">{tr("Suggested Next-Term Registration Plan:")}</p>
             <ul className="space-y-1 text-xs text-masar-muted">
               {response.impact_summary.suggested_next_term_plan.map((step) => (
                 <li key={step} className="flex items-start gap-2">
@@ -144,7 +142,7 @@ export function AdvisorMessageCard({
           <div className="flex flex-wrap items-center gap-2">
             <span className="inline-flex items-center gap-1 text-[11px] font-semibold uppercase tracking-wider text-masar-muted">
               <BookOpen className="h-3 w-3 text-masar-cyan" aria-hidden="true" />
-              <span>Sources:</span>
+              <span>{tr("Sources:")}</span>
             </span>
             {response.sources.map((source) => {
               const isSelected =

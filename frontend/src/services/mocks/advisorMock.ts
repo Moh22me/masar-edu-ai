@@ -1,6 +1,14 @@
 import type { AdvisorChatResponse } from "@/types/api";
+import { buildArabicAdvisorResponse } from "./advisorMockAr";
 
-export function buildMockAdvisorResponse(question: string): AdvisorChatResponse {
+export function buildMockAdvisorResponse(
+  question: string,
+  locale: "en" | "ar" = "en",
+): AdvisorChatResponse {
+  if (locale === "ar") {
+    return buildArabicAdvisorResponse(question);
+  }
+
   const normalized = question.toLowerCase();
   const timestamp = new Date().toISOString();
 

@@ -153,6 +153,7 @@ export interface InterventionActionResponse {
 export interface AdvisorChatRequest {
   readonly student_id: string;
   readonly question: string;
+  readonly locale?: "en" | "ar";
 }
 
 export interface AdvisorSource {

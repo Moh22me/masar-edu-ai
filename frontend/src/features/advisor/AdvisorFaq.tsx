@@ -1,4 +1,7 @@
+"use client";
+
 import { FaqAccordion, type FaqItem } from "@/components/ui";
+import { useLanguage } from "@/i18n/LanguageContext";
 
 const ADVISOR_FAQS: readonly FaqItem[] = [
   {
@@ -22,5 +25,6 @@ const ADVISOR_FAQS: readonly FaqItem[] = [
 ];
 
 export function AdvisorFaq() {
+  const { tr } = useLanguage();
   return <FaqAccordion items={ADVISOR_FAQS} defaultOpenId="citations" />;
 }

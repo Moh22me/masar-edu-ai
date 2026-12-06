@@ -1,4 +1,7 @@
+"use client";
+
 import { FaqAccordion, type FaqItem } from "@/components/ui";
+import { useLanguage } from "@/i18n/LanguageContext";
 
 const ADMIN_FAQS: readonly FaqItem[] = [
   {
@@ -22,5 +25,6 @@ const ADMIN_FAQS: readonly FaqItem[] = [
 ];
 
 export function AdminFaq() {
+  const { tr } = useLanguage();
   return <FaqAccordion items={ADMIN_FAQS} defaultOpenId="privacy" />;
 }

@@ -28,11 +28,12 @@ const LEVEL_FILTERS: readonly { readonly value: LevelFilter; readonly label: str
 ];
 
 function TrendIndicator({ trend }: { readonly trend: RiskTrend }) {
+  const { tr } = useLanguage();
   if (trend === "improving") {
     return (
       <span className="inline-flex items-center gap-1 rounded-full border border-emerald-200 bg-emerald-50 px-2.5 py-0.5 text-xs font-semibold text-emerald-700">
         <TrendingDown className="h-3.5 w-3.5 shrink-0" aria-hidden="true" />
-        <span>Improving</span>
+        <span>{tr("Improving")}</span>
       </span>
     );
   }
@@ -40,20 +41,20 @@ function TrendIndicator({ trend }: { readonly trend: RiskTrend }) {
     return (
       <span className="inline-flex items-center gap-1 rounded-full border border-rose-200 bg-rose-50 px-2.5 py-0.5 text-xs font-semibold text-rose-700">
         <TrendingUp className="h-3.5 w-3.5 shrink-0" aria-hidden="true" />
-        <span>Worsening</span>
+        <span>{tr("Worsening")}</span>
       </span>
     );
   }
   return (
     <span className="inline-flex items-center gap-1 rounded-full border border-slate-200 bg-slate-100 px-2.5 py-0.5 text-xs font-semibold text-slate-600">
       <Minus className="h-3.5 w-3.5 shrink-0" aria-hidden="true" />
-      <span>Stable</span>
+      <span>{tr("Stable")}</span>
     </span>
   );
 }
 
 export function PriorityBoardWorkspace() {
-  const { t } = useLanguage();
+  const { t, tr } = useLanguage();
   const [rows, setRows] = useState<readonly StudentRiskItem[]>([]);
   const [isLoading, setIsLoading] = useState<boolean>(true);
   const [error, setError] = useState<string | null>(null);
@@ -132,7 +133,7 @@ export function PriorityBoardWorkspace() {
       <FormulaStrip selectedStudent={selectedStudent} />
 
       {/* Priority Board Section */}
-      <section id="priority-board" aria-label="Priority board" className="scroll-mt-24 space-y-4">
+      <section id="priority-board" aria-label={tr("Priority board")} className="scroll-mt-24 space-y-4">
         <div className="flex flex-col gap-4 md:flex-row md:items-end md:justify-between">
           <div className="space-y-1 text-start">
             <h2 className="font-heading text-xl font-bold text-masar-text">
@@ -160,7 +161,7 @@ export function PriorityBoardWorkspace() {
 
             <div
               role="group"
-              aria-label="Filter by risk level"
+              aria-label={tr("Filter by risk level")}
               className="inline-flex rounded-full border border-masar-border bg-masar-card-elevated p-1"
             >
               {LEVEL_FILTERS.map((filter) => {
@@ -177,7 +178,7 @@ export function PriorityBoardWorkspace() {
                         : "text-masar-muted hover:bg-white/80 hover:text-masar-text",
                     )}
                   >
-                    {filter.label}
+                    {tr(filter.label)}
                   </button>
                 );
               })}
@@ -189,7 +190,7 @@ export function PriorityBoardWorkspace() {
         <div className="flex items-start gap-2.5 rounded-xl border border-masar-primary/25 bg-masar-primary/10 px-4 py-3 text-start">
           <Sparkles className="mt-0.5 h-4 w-4 shrink-0 text-masar-primary" aria-hidden="true" />
           <p className="text-xs leading-relaxed text-masar-text">
-            <strong className="text-masar-primary">Impact-First Ranking Proof:</strong>{" "}
+            <strong className="text-masar-primary">{tr("Impact-First Ranking Proof:")}</strong>{" "}
             <strong>Youssef El-Sayed</strong> (Final Year · <strong>30%</strong> fail chance in
             once-a-year <strong>CS 301</strong>) ranks at Priority <strong>86/100</strong>—above{" "}
             <strong>Mariam Hassan</strong> (<strong>60%</strong> fail chance in every-term{" "}
@@ -211,13 +212,13 @@ export function PriorityBoardWorkspace() {
               <table className="w-full min-w-[820px] border-collapse text-start">
                 <thead>
                   <tr className="border-b border-masar-border bg-masar-bg/60 text-xs font-semibold uppercase tracking-wider text-masar-muted">
-                    <th className="px-4 py-3.5 text-start">Student</th>
-                    <th className="px-4 py-3.5 text-start">Course</th>
-                    <th className="px-4 py-3.5 text-start">Fail Chance</th>
-                    <th className="px-4 py-3.5 text-start">Priority</th>
-                    <th className="px-4 py-3.5 text-start">Level</th>
-                    <th className="px-4 py-3.5 text-start">Trend</th>
-                    <th className="px-4 py-3.5 text-start">Why It Matters</th>
+                    <th className="px-4 py-3.5 text-start">{tr("Student")}</th>
+                    <th className="px-4 py-3.5 text-start">{tr("Course")}</th>
+                    <th className="px-4 py-3.5 text-start">{tr("Fail Chance")}</th>
+                    <th className="px-4 py-3.5 text-start">{tr("Priority")}</th>
+                    <th className="px-4 py-3.5 text-start">{tr("Level")}</th>
+                    <th className="px-4 py-3.5 text-start">{tr("Trend")}</th>
+                    <th className="px-4 py-3.5 text-start">{tr("Why It Matters")}</th>
                   </tr>
                 </thead>
                 <tbody className="divide-y divide-masar-border/70 text-sm">
@@ -245,9 +246,7 @@ export function PriorityBoardWorkspace() {
                           <div className="mt-0.5 flex flex-wrap items-center gap-1.5 text-xs text-masar-muted">
                             <span>Year {item.academic_year}</span>
                             {item.is_final_year ? (
-                              <span className="rounded-full bg-masar-primary/15 px-2 py-0.5 text-[10px] font-semibold text-masar-primary">
-                                Final Year
-                              </span>
+                              <span className="rounded-full bg-masar-primary/15 px-2 py-0.5 text-[10px] font-semibold text-masar-primary">{tr("Final Year")}</span>
                             ) : null}
                           </div>
                         </td>
@@ -256,9 +255,7 @@ export function PriorityBoardWorkspace() {
                           <div className="font-medium text-masar-text">{item.course_code}</div>
                           <div className="mt-0.5 text-xs text-masar-muted">{item.course_name}</div>
                           {item.is_once_a_year ? (
-                            <span className="mt-1 inline-block rounded-full border border-risk-medium/30 bg-risk-medium/10 px-2 py-0.5 text-[10px] font-medium text-risk-medium">
-                              Once-a-Year
-                            </span>
+                            <span className="mt-1 inline-block rounded-full border border-risk-medium/30 bg-risk-medium/10 px-2 py-0.5 text-[10px] font-medium text-risk-medium">{tr("Once-a-Year")}</span>
                           ) : null}
                         </td>
 

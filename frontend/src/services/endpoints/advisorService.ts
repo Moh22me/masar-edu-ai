@@ -4,6 +4,7 @@ import type { AdvisorChatRequest, AdvisorChatResponse } from "@/types/api";
 
 export async function sendAdvisorMessage(
   payload: AdvisorChatRequest,
+  locale: "en" | "ar" = "en",
 ): Promise<AdvisorChatResponse> {
   if (!payload.question.trim()) {
     throw new ApiError(400, "Please enter a question for the AI Academic Advisor.");
@@ -11,11 +12,11 @@ export async function sendAdvisorMessage(
 
   if (USE_MOCKS) {
     await simulateMockDelay(350);
-    return buildMockAdvisorResponse(payload.question);
+    return buildMockAdvisorResponse(payload.question, locale);
   }
 
   return apiRequest<AdvisorChatResponse, AdvisorChatRequest>("/api/advisor/chat", {
     method: "POST",
-    body: payload,
+    body: { ...payload, locale },
   });
 }

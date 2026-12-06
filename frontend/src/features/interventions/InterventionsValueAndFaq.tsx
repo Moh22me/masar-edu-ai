@@ -1,5 +1,8 @@
+"use client";
+
 import { BellRing, Lightbulb, TrendingDown, type LucideIcon } from "lucide-react";
 import { FaqAccordion, GlassCard, SectionHeader, type FaqItem } from "@/components/ui";
+import { useLanguage } from "@/i18n/LanguageContext";
 
 interface ValueCard {
   readonly id: string;
@@ -54,15 +57,16 @@ const INTERVENTIONS_FAQS: readonly FaqItem[] = [
 ];
 
 export function InterventionsValueAndFaq() {
+  const { tr } = useLanguage();
   return (
     <div className="space-y-12">
-      <section aria-label="Intervention workflow benefits" className="space-y-6">
+      <section aria-label={tr("Intervention workflow benefits")} className="space-y-6">
         <SectionHeader
           as="h2"
-          eyebrow="Closed-Loop Support"
-          title="Built for accountable"
-          highlight="student recovery"
-          subtitle="Every step from alert to follow-up is transparent, advisor-controlled, and measurable."
+          eyebrow={tr("Closed-Loop Support")}
+          title={tr("Built for accountable")}
+          highlight={tr("student recovery")}
+          subtitle={tr("Every step from alert to follow-up is transparent, advisor-controlled, and measurable.")}
         />
 
         <div className="grid gap-5 md:grid-cols-3">
@@ -77,10 +81,10 @@ export function InterventionsValueAndFaq() {
                   <Icon className="h-5 w-5" />
                 </div>
                 <h3 className="font-heading text-base font-semibold text-masar-text text-start">
-                  {card.title}
+                  {tr(card.title)}
                 </h3>
                 <p className="text-sm leading-relaxed text-masar-muted text-start">
-                  {card.description}
+                  {tr(card.description)}
                 </p>
               </GlassCard>
             );

@@ -56,6 +56,7 @@ const WELCOME_MESSAGE: ChatThreadMessage = {
 };
 
 export function AdvisorChatWorkspace() {
+  const { tr, locale } = useLanguage();
   const { user } = useAuth();
   const { t } = useLanguage();
   const scopedStudentId = user?.role === "student" ? user.id : "stu-2023-0412";
@@ -103,7 +104,7 @@ export function AdvisorChatWorkspace() {
       const response = await sendAdvisorMessage({
         student_id: scopedStudentId,
         question: trimmed,
-      });
+      }, locale);
 
       const assistantMessage: ChatThreadMessage = {
         id: response.id,
@@ -140,7 +141,7 @@ export function AdvisorChatWorkspace() {
       const response = await sendAdvisorMessage({
         student_id: scopedStudentId,
         question: retryPrompt,
-      });
+      }, locale);
       setMessages((prev) => [
         ...prev,
         { id: response.id, role: "assistant", response },
@@ -161,7 +162,7 @@ export function AdvisorChatWorkspace() {
   return (
     <section
       id="advisor-chat"
-      aria-label="AI Academic Advisor chat workspace"
+      aria-label={tr("AI Academic Advisor chat workspace")}
       className="scroll-mt-24 grid gap-6 lg:grid-cols-12"
     >
       {/* Main Chat Window (8 columns) */}
@@ -177,9 +178,7 @@ export function AdvisorChatWorkspace() {
             </div>
             <div className="text-start">
               <div className="flex items-center gap-2">
-                <h2 className="font-heading text-sm font-bold text-masar-text">
-                  Masar Advisor
-                </h2>
+                <h2 className="font-heading text-sm font-bold text-masar-text">{tr("Masar Advisor")}</h2>
                 <span className="inline-flex items-center gap-1.5 rounded-full border border-risk-low/35 bg-risk-low/15 px-2 py-0.5 text-[11px] font-medium text-risk-low">
                   <span className="h-1.5 w-1.5 rounded-full bg-risk-low" aria-hidden="true" />
                   <span>{t.advisor.online}</span>
@@ -248,9 +247,7 @@ export function AdvisorChatWorkspace() {
               <div className="flex h-8 w-8 shrink-0 items-center justify-center rounded-full border border-masar-primary/35 bg-masar-primary/15 text-masar-primary">
                 <Loader2 className="h-4 w-4 animate-spin" aria-hidden="true" />
               </div>
-              <div className="rounded-2xl border border-masar-border bg-masar-card/80 px-4 py-2.5 text-xs text-masar-muted">
-                Searching approved university bylaws and prerequisite graph...
-              </div>
+              <div className="rounded-2xl border border-masar-border bg-masar-card/80 px-4 py-2.5 text-xs text-masar-muted">{tr("Searching approved university bylaws and prerequisite graph...")}</div>
             </div>
           ) : null}
 
@@ -271,7 +268,7 @@ export function AdvisorChatWorkspace() {
                   className="inline-flex items-center gap-1.5 rounded-lg border border-masar-primary/40 bg-masar-primary/15 px-3 py-1 font-semibold text-masar-primary hover:bg-masar-primary/25"
                 >
                   <RefreshCw className="h-3.5 w-3.5" aria-hidden="true" />
-                  <span>Retry</span>
+                  <span>{tr("Retry")}</span>
                 </button>
               ) : null}
             </div>

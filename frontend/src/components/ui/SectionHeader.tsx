@@ -1,5 +1,8 @@
+"use client";
+
 import type { ReactNode } from "react";
 import { cn } from "@/lib/cn";
+import { useLanguage } from "@/i18n/LanguageContext";
 
 export interface SectionHeaderProps {
   readonly eyebrow?: string;
@@ -30,6 +33,7 @@ export function SectionHeader({
   actions,
   className,
 }: SectionHeaderProps) {
+  const { tr } = useLanguage();
   const isCentered = align === "center";
 
   return (
@@ -43,19 +47,19 @@ export function SectionHeader({
       {eyebrow ? (
         <span className="chip">
           <span className="h-1.5 w-1.5 rounded-full bg-masar-primary" aria-hidden="true" />
-          {eyebrow}
+          {tr(eyebrow)}
         </span>
       ) : null}
 
       <Heading className={cn("font-heading text-masar-text", HEADING_SIZE_MAP[Heading])}>
-        {title}
+        {tr(title)}
         {highlight ? (
           <>
             {" "}
-            <span className="teal-gradient-text">{highlight}</span>
+            <span className="teal-gradient-text">{tr(highlight)}</span>
           </>
         ) : null}
-        {titleSuffix ? <> {titleSuffix}</> : null}
+        {titleSuffix ? <> {tr(titleSuffix)}</> : null}
       </Heading>
 
       {subtitle ? (
@@ -65,7 +69,7 @@ export function SectionHeader({
             isCentered && "mx-auto",
           )}
         >
-          {subtitle}
+          {tr(subtitle)}
         </p>
       ) : null}
 

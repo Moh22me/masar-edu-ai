@@ -10,6 +10,7 @@ import {
   type ReactNode,
 } from "react";
 import { MESSAGES, type Locale, type Messages } from "./messages";
+import { translateText } from "./arText";
 
 const LOCALE_STORAGE_KEY = "masar_edu_locale";
 
@@ -67,6 +68,7 @@ function getServerLocale(): Locale {
 }
 
 export interface LanguageContextValue {
+  readonly tr: (text: string) => string;
   readonly locale: Locale;
   readonly dir: "ltr" | "rtl";
   readonly isRtl: boolean;
@@ -105,6 +107,7 @@ export function LanguageProvider({ children }: LanguageProviderProps) {
 
   const value = useMemo<LanguageContextValue>(
     () => ({
+      tr: (text: string) => translateText(locale, text),
       locale,
       dir,
       isRtl: locale === "ar",

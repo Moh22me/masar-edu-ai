@@ -1,3 +1,5 @@
+"use client";
+
 import {
   BookOpenCheck,
   CalendarRange,
@@ -7,6 +9,7 @@ import {
   type LucideIcon,
 } from "lucide-react";
 import { GlassCard } from "@/components/ui";
+import { useLanguage } from "@/i18n/LanguageContext";
 
 interface CapabilityItem {
   readonly number: string;
@@ -47,14 +50,13 @@ const CAPABILITIES: readonly CapabilityItem[] = [
 ];
 
 export function AdvisorCapabilitiesSidebar() {
+  const { tr } = useLanguage();
   return (
-    <aside aria-label="What the AI Academic Advisor can do" className="space-y-4">
+    <aside aria-label={tr("What the AI Academic Advisor can do")} className="space-y-4">
       <GlassCard padding="md" className="space-y-4">
         <div className="space-y-1 text-start">
-          <p className="text-xs font-semibold uppercase tracking-wider text-masar-primary">
-            Capabilities
-          </p>
-          <h2 className="font-heading text-lg font-bold text-masar-text">What it can do</h2>
+          <p className="text-xs font-semibold uppercase tracking-wider text-masar-primary">{tr("Capabilities")}</p>
+          <h2 className="font-heading text-lg font-bold text-masar-text">{tr("What it can do")}</h2>
         </div>
 
         <div className="space-y-3">
@@ -73,9 +75,9 @@ export function AdvisorCapabilitiesSidebar() {
                 </div>
                 <div className="space-y-1">
                   <h3 className="font-heading text-sm font-semibold text-masar-text">
-                    {item.title}
+                    {tr(item.title)}
                   </h3>
-                  <p className="text-xs leading-relaxed text-masar-muted">{item.description}</p>
+                  <p className="text-xs leading-relaxed text-masar-muted">{tr(item.description)}</p>
                 </div>
               </div>
             );
@@ -87,9 +89,7 @@ export function AdvisorCapabilitiesSidebar() {
         <div className="flex items-start gap-2.5 text-start">
           <ShieldCheck className="mt-0.5 h-4 w-4 shrink-0 text-masar-cyan" aria-hidden="true" />
           <p className="text-xs leading-relaxed text-masar-text">
-            <strong>Zero-Fabrication Guardrail:</strong> Every grounded answer cites an approved
-            bylaw document and page number. Unverified questions trigger a safe refusal.
-          </p>
+            <strong>{tr("Zero-Fabrication Guardrail:")}</strong>{tr("Every grounded answer cites an approved bylaw document and page number. Unverified questions trigger a safe refusal.")}</p>
         </div>
       </GlassCard>
     </aside>
