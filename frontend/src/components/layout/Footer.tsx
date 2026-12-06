@@ -7,6 +7,7 @@ import { NAV_ROUTES } from "@/config/navigation";
 import { useLanguage } from "@/i18n/LanguageContext";
 
 export function Footer() {
+  const { tr } = useLanguage();
   const { t } = useLanguage();
 
   const links = NAV_ROUTES.filter((route) =>
@@ -43,7 +44,7 @@ export function Footer() {
                 href={route.href}
                 className="text-xs font-semibold text-masar-muted transition-colors hover:text-masar-primary"
               >
-                {route.label}
+                {tr(route.label)}
               </Link>
             ))}
           </nav>
@@ -51,21 +52,17 @@ export function Footer() {
           <div className="flex flex-col items-start gap-2">
             <IllustrativeBadge variant="synthetic" label={t.footer.badge} />
             <span className="inline-flex items-center gap-1.5 text-[11px] font-medium text-masar-faint">
-              <Sparkles className="h-3.5 w-3.5 text-masar-primary/70" aria-hidden="true" />
-              Risk × Impact decision engine
-            </span>
+              <Sparkles className="h-3.5 w-3.5 text-masar-primary/70" aria-hidden="true" />{tr("Risk × Impact decision engine")}</span>
             <span className="inline-flex items-center gap-1.5 text-[11px] font-medium text-masar-faint">
-              <Github className="h-3.5 w-3.5" aria-hidden="true" />
-              Frontend · FastAPI backend · Streamlit AI demo
-            </span>
+              <Github className="h-3.5 w-3.5" aria-hidden="true" />{tr("Frontend · FastAPI backend · Streamlit AI demo")}</span>
           </div>
         </div>
 
         <div className="hairline my-6" />
 
         <div className="flex flex-col gap-2 text-[11px] text-masar-faint sm:flex-row sm:items-center sm:justify-between">
-          <p>© 2026 Masar EDU AI — Faculty of Computers &amp; Information demo build.</p>
-          <p>Built for advisors, lecturers, students and faculty leadership.</p>
+          <p>{tr("© 2026 Masar EDU AI — Faculty of Computers & Information demo build.")}</p>
+          <p>{tr("Built for advisors, lecturers, students and faculty leadership.")}</p>
         </div>
       </div>
     </footer>

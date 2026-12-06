@@ -1,5 +1,6 @@
 import { AlertCircle, AlertTriangle, CheckCircle2, type LucideIcon } from "lucide-react";
 import { cn } from "@/lib/cn";
+import { useLanguage } from "@/i18n/LanguageContext";
 
 export type RiskLevel = "high" | "medium" | "low";
 
@@ -39,9 +40,10 @@ const RISK_CONFIG: Record<RiskLevel, RiskConfig> = {
 };
 
 export function RiskBadge({ level, label, size = "md", className }: RiskBadgeProps) {
+  const { tr } = useLanguage();
   const config = RISK_CONFIG[level];
   const Icon = config.icon;
-  const textLabel = label ?? config.defaultLabel;
+  const textLabel = tr(label ?? config.defaultLabel);
 
   return (
     <span
@@ -51,7 +53,7 @@ export function RiskBadge({ level, label, size = "md", className }: RiskBadgePro
         config.badgeClass,
         className,
       )}
-      aria-label={`Risk level: ${textLabel}`}
+      aria-label={`${tr("Risk level")}: ${textLabel}`}
     >
       <Icon
         className={cn("shrink-0", size === "sm" ? "h-3.5 w-3.5" : "h-4 w-4")}

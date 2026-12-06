@@ -1,5 +1,8 @@
+"use client";
+
 import { Info, Sparkles } from "lucide-react";
 import { cn } from "@/lib/cn";
+import { useLanguage } from "@/i18n/LanguageContext";
 
 export type IllustrativeBadgeVariant = "synthetic" | "illustrative";
 
@@ -19,8 +22,9 @@ export function IllustrativeBadge({
   label,
   className,
 }: IllustrativeBadgeProps) {
+  const { tr } = useLanguage();
   const Icon = variant === "illustrative" ? Sparkles : Info;
-  const text = label ?? DEFAULT_LABELS[variant];
+  const text = tr(label ?? DEFAULT_LABELS[variant]);
 
   return (
     <span

@@ -14,6 +14,7 @@ const CAPABILITIES = [
 ];
 
 export default function AiLabPage() {
+  const { tr } = useLanguage();
   const { t } = useLanguage();
   const [isFrameLoaded, setIsFrameLoaded] = useState(false);
 
@@ -54,7 +55,7 @@ export default function AiLabPage() {
                 <Icon className="h-4 w-4" />
               </span>
               <div className="min-w-0 space-y-0.5">
-                <p className="truncate text-[13px] font-bold text-masar-text">{cap.title}</p>
+                <p className="truncate text-[13px] font-bold text-masar-text">{tr(cap.title)}</p>
                 <p className="line-clamp-2 text-[11px] leading-relaxed text-masar-muted">
                   {cap.tag}
                 </p>
@@ -85,7 +86,7 @@ export default function AiLabPage() {
 
         <iframe
           src={`${AI_DEMO_URL}?embed=true`}
-          title="Masar AI Lab"
+          title={tr("Masar AI Lab")}
           onLoad={() => setIsFrameLoaded(true)}
           allow="clipboard-write"
           className="h-[82vh] min-h-[520px] w-full bg-white"

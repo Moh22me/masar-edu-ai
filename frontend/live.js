@@ -1,5 +1,5 @@
 const puppeteer=require('puppeteer-core');
-const BASE='https://masar-dark-preview.onrender.com';
+const BASE=process.env.BASE||'https://masar-dark-preview.onrender.com';
 const jobs=JSON.parse(process.env.JOBS);
 (async()=>{
  const b=await puppeteer.launch({executablePath:'/usr/bin/google-chrome',headless:'new',args:['--no-sandbox','--hide-scrollbars']});

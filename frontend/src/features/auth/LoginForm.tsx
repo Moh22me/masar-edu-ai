@@ -37,6 +37,7 @@ const ROLE_TILES: Record<UserRole, string> = {
 };
 
 export function LoginForm() {
+  const { tr } = useLanguage();
   const { user, isAuthenticated, isMockMode, login, switchDemoRole, logout } = useAuth();
   const { t } = useLanguage();
 
@@ -100,15 +101,15 @@ export function LoginForm() {
               </h2>
             </div>
             {isMockMode ? (
-              <IllustrativeBadge variant="synthetic" label="Mock JWT" />
+              <IllustrativeBadge variant="synthetic" label={tr("Mock JWT")} />
             ) : null}
           </div>
           <p className="text-sm leading-relaxed text-masar-muted">
-            Authenticate via{" "}
+            {tr("Authenticate via")}{" "}
             <code className="rounded-md bg-masar-card-elevated px-1.5 py-0.5 font-mono text-[11px] text-masar-cyan">
               POST /api/auth/login
             </code>{" "}
-            to unlock role-scoped academic views.
+            {tr("to unlock role-scoped academic views.")}
           </p>
         </div>
 
@@ -117,9 +118,7 @@ export function LoginForm() {
             <label
               htmlFor="login-email"
               className="block text-[11px] font-bold uppercase tracking-[0.08em] text-masar-muted"
-            >
-              University Email
-            </label>
+            >{tr("University Email")}</label>
             <div className="relative">
               <Mail
                 className="pointer-events-none absolute start-3.5 top-1/2 h-4 w-4 -translate-y-1/2 text-masar-faint"
@@ -141,9 +140,7 @@ export function LoginForm() {
             <label
               htmlFor="login-password"
               className="block text-[11px] font-bold uppercase tracking-[0.08em] text-masar-muted"
-            >
-              Password
-            </label>
+            >{tr("Password")}</label>
             <div className="relative">
               <KeyRound
                 className="pointer-events-none absolute start-3.5 top-1/2 h-4 w-4 -translate-y-1/2 text-masar-faint"
@@ -155,7 +152,7 @@ export function LoginForm() {
                 required
                 value={password}
                 onChange={(e) => setPassword(e.target.value)}
-                placeholder="Enter password"
+                placeholder={tr("Enter password")}
                 className="w-full rounded-2xl border border-masar-border bg-masar-bg/60 py-3 ps-10 pe-3.5 text-sm text-masar-text transition-colors placeholder:text-masar-faint focus:border-masar-primary focus:bg-white focus:outline-none focus:ring-4 focus:ring-masar-primary/12"
               />
             </div>
@@ -210,7 +207,7 @@ export function LoginForm() {
               className="inline-flex shrink-0 items-center gap-1.5 rounded-full border border-masar-border bg-white px-3 py-1.5 text-[11px] font-semibold text-masar-text transition-colors hover:border-rose-300 hover:text-rose-600"
             >
               <LogOut className="h-3.5 w-3.5" aria-hidden="true" />
-              <span>Sign Out</span>
+              <span>{tr("Sign Out")}</span>
             </button>
           </div>
         ) : null}
@@ -227,7 +224,7 @@ export function LoginForm() {
               {t.login.quickSwitchSubtitle}
             </p>
           </div>
-          <IllustrativeBadge variant="synthetic" label="4 RBAC Roles" />
+          <IllustrativeBadge variant="synthetic" label={tr("4 RBAC Roles")} />
         </div>
 
         <div className="grid gap-3 sm:grid-cols-2">
@@ -263,24 +260,22 @@ export function LoginForm() {
                       <Icon className="h-4 w-4" aria-hidden="true" />
                     </div>
                     <div className="min-w-0">
-                      <p className="font-heading text-sm font-bold text-masar-text">{meta.label}</p>
+                      <p className="font-heading text-sm font-bold text-masar-text">{tr(meta.label)}</p>
                       <p className="truncate text-[11px] text-masar-muted">{demoUser.full_name}</p>
                     </div>
                   </div>
 
                   {isCurrent ? (
-                    <span className="rounded-full bg-masar-primary px-2 py-0.5 text-[10px] font-bold uppercase tracking-wide text-white">
-                      Active
-                    </span>
+                    <span className="rounded-full bg-masar-primary px-2 py-0.5 text-[10px] font-bold uppercase tracking-wide text-white">{tr("Active")}</span>
                   ) : null}
                 </div>
 
                 <p className="line-clamp-2 text-[11.5px] leading-relaxed text-masar-muted">
-                  {meta.shortDescription}
+                  {tr(meta.shortDescription)}
                 </p>
 
                 <div className="mt-auto w-full border-t border-masar-border/70 pt-2 text-[10.5px] font-medium text-masar-cyan">
-                  {isLoadingThis ? "Switching session..." : `Access: ${meta.accessSummary}`}
+                  {isLoadingThis ? tr("Switching session...") : `${tr("Access:")} ${tr(meta.accessSummary)}`}
                 </div>
               </button>
             );

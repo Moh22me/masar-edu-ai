@@ -18,12 +18,14 @@ import {
   submitQuiz,
 } from "@/services/endpoints/quizzesService";
 import type {
+
   QuizDetailResponse,
   QuizSubmissionResult,
   QuizSummary,
   StudentRiskUpdateSnapshot,
 } from "@/types/api";
 
+import { useLanguage } from "@/i18n/LanguageContext";
 function formatClock(totalSeconds: number): string {
   const safe = Math.max(0, totalSeconds);
   const mins = Math.floor(safe / 60);
@@ -32,6 +34,7 @@ function formatClock(totalSeconds: number): string {
 }
 
 export function StudentQuizPanel() {
+  const { tr } = useLanguage();
   const [quizzes, setQuizzes] = useState<readonly QuizSummary[]>([]);
   const [isLoading, setIsLoading] = useState<boolean>(true);
   const [errorMessage, setErrorMessage] = useState<string | null>(null);
@@ -175,7 +178,7 @@ export function StudentQuizPanel() {
             className="inline-flex items-center gap-1.5 rounded-full border border-masar-border bg-white px-4 py-2 text-xs font-semibold text-masar-text hover:border-masar-primary"
           >
             <ArrowLeft className="h-3.5 w-3.5" aria-hidden="true" />
-            <span>Back to Quizzes</span>
+            <span>{tr("Back to Quizzes")}</span>
           </button>
 
           {!result ? (
@@ -206,9 +209,7 @@ export function StudentQuizPanel() {
           <GlassCard padding="lg" className="space-y-6">
             <div className="flex flex-wrap items-center justify-between gap-4 border-b border-masar-border pb-5">
               <div>
-                <span className="text-xs font-semibold uppercase tracking-wider text-masar-primary">
-                  Server-Graded Final Result
-                </span>
+                <span className="text-xs font-semibold uppercase tracking-wider text-masar-primary">{tr("Server-Graded Final Result")}</span>
                 <h2 className="font-heading text-2xl font-bold text-masar-text">
                   {activeQuiz.quiz.title}
                 </h2>
@@ -217,7 +218,7 @@ export function StudentQuizPanel() {
               <div className="flex items-center gap-3 rounded-2xl border border-emerald-200 bg-emerald-50 px-5 py-3">
                 <Award className="h-6 w-6 text-emerald-700" aria-hidden="true" />
                 <div>
-                  <p className="text-xs font-medium text-emerald-800">Final Score</p>
+                  <p className="text-xs font-medium text-emerald-800">{tr("Final Score")}</p>
                   <p className="font-heading text-xl font-bold text-emerald-900">
                     {result.submission.score} / {result.submission.max_score} ({result.submission.percentage}%)
                   </p>

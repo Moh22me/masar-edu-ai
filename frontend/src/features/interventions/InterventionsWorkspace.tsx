@@ -68,6 +68,7 @@ const STATUS_BADGE_STYLES: Record<InterventionStatus, string> = {
 };
 
 export function InterventionsWorkspace() {
+  const { tr } = useLanguage();
   const { user } = useAuth();
   const { t } = useLanguage();
   const isAdvisor = canApproveInterventions(user?.role);
@@ -199,7 +200,7 @@ export function InterventionsWorkspace() {
   };
 
   return (
-    <section id="case-board" aria-label="Interventions workspace" className="scroll-mt-24 space-y-5">
+    <section id="case-board" aria-label={tr("Interventions workspace")} className="scroll-mt-24 space-y-5">
       {/* Governance Lock Banner + Role Indicator */}
       <div className="flex flex-col gap-3 rounded-2xl border border-masar-primary/30 bg-masar-primary/10 px-4 py-3.5 sm:flex-row sm:items-center sm:justify-between">
         <div className="flex items-start gap-2.5 text-start">
@@ -235,7 +236,7 @@ export function InterventionsWorkspace() {
       <div className="flex flex-wrap items-center justify-between gap-3">
         <div
           role="tablist"
-          aria-label="Filter interventions by status"
+          aria-label={tr("Filter interventions by status")}
           className="inline-flex flex-wrap gap-1 rounded-full border border-masar-border bg-masar-card-elevated p-1"
         >
           {STATUS_TABS.map((tab) => {
@@ -296,11 +297,11 @@ export function InterventionsWorkspace() {
             <table className="w-full min-w-[920px] border-collapse text-start">
               <thead>
                 <tr className="border-b border-masar-border bg-masar-bg/60 text-xs font-semibold uppercase tracking-wider text-masar-muted">
-                  <th className="px-4 py-3.5 text-start">Student & Course</th>
-                  <th className="px-4 py-3.5 text-start">Urgency & Priority</th>
-                  <th className="px-4 py-3.5 text-start">Recommended Action</th>
-                  <th className="px-4 py-3.5 text-start">Status & Risk Delta</th>
-                  <th className="px-4 py-3.5 text-start">Decision & Audit</th>
+                  <th className="px-4 py-3.5 text-start">{tr("Student & Course")}</th>
+                  <th className="px-4 py-3.5 text-start">{tr("Urgency & Priority")}</th>
+                  <th className="px-4 py-3.5 text-start">{tr("Recommended Action")}</th>
+                  <th className="px-4 py-3.5 text-start">{tr("Status & Risk Delta")}</th>
+                  <th className="px-4 py-3.5 text-start">{tr("Decision & Audit")}</th>
                 </tr>
               </thead>
               <tbody className="divide-y divide-masar-border/70 text-sm">
@@ -348,7 +349,7 @@ export function InterventionsWorkspace() {
                         </p>
                         {item.status === "rejected" && item.rejection_reason ? (
                           <p className="rounded-lg border border-risk-high/30 bg-risk-high/10 px-2.5 py-1.5 text-[11px] text-risk-high">
-                            <strong>Reason:</strong> {item.rejection_reason}
+                            <strong>{tr("Reason:")}</strong> {item.rejection_reason}
                           </p>
                         ) : null}
                       </td>
@@ -407,7 +408,7 @@ export function InterventionsWorkspace() {
                                 className="inline-flex items-center gap-1.5 rounded-xl border border-risk-high/40 bg-risk-high/10 px-3 py-1.5 text-xs font-semibold text-risk-high transition-colors hover:bg-risk-high/20 disabled:opacity-60"
                               >
                                 <XCircle className="h-3.5 w-3.5" aria-hidden="true" />
-                                <span>Reject</span>
+                                <span>{tr("Reject")}</span>
                               </button>
                             </>
                           ) : null}
@@ -423,14 +424,14 @@ export function InterventionsWorkspace() {
                                 className={cn("h-3.5 w-3.5", isBusy && "animate-spin")}
                                 aria-hidden="true"
                               />
-                              <span>Check Follow-up</span>
+                              <span>{tr("Check Follow-up")}</span>
                             </button>
                           ) : null}
 
                           {!isAdvisor && item.status === "pending" ? (
                             <span className="inline-flex items-center gap-1 rounded-lg border border-masar-border bg-masar-bg/70 px-2.5 py-1 text-[11px] text-masar-muted">
                               <AlertTriangle className="h-3 w-3 text-risk-medium" aria-hidden="true" />
-                              <span>Awaiting Advisor</span>
+                              <span>{tr("Awaiting Advisor")}</span>
                             </span>
                           ) : null}
 

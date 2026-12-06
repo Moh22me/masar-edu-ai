@@ -28,8 +28,10 @@ import type {
 } from "@/types/api";
 import { AttendanceStatusBadge } from "./AttendanceStatusBadge";
 import { QrCodeDisplay } from "./QrCodeDisplay";
+import { useLanguage } from "@/i18n/LanguageContext";
 
 export function LecturerAttendancePanel() {
+  const { tr } = useLanguage();
   const [courses, setCourses] = useState<readonly CourseItem[]>([]);
   const [sessions, setSessions] = useState<readonly AttendanceSession[]>([]);
   const [selectedCourseId, setSelectedCourseId] = useState<string>("");
@@ -279,16 +281,12 @@ export function LecturerAttendancePanel() {
           <GlassCard padding="lg" className="lg:col-span-7 space-y-5">
             <div className="flex flex-wrap items-center justify-between gap-2">
               <div>
-                <h2 className="font-heading text-xl font-semibold text-masar-text">
-                  Open Geofenced Attendance Session
-                </h2>
-                <p className="mt-1 text-sm text-masar-muted">
-                  Capture your lecture-hall coordinates and rotate a short-lived QR token.
-                </p>
+                <h2 className="font-heading text-xl font-semibold text-masar-text">{tr("Open Geofenced Attendance Session")}</h2>
+                <p className="mt-1 text-sm text-masar-muted">{tr("Capture your lecture-hall coordinates and rotate a short-lived QR token.")}</p>
               </div>
               {sessions.length > 0 ? (
                 <select
-                  aria-label="Switch attendance session"
+                  aria-label={tr("Switch attendance session")}
                   value={activeSession?.id ?? ""}
                   onChange={(e) => {
                     if (e.target.value) {
@@ -312,9 +310,7 @@ export function LecturerAttendancePanel() {
                   <label
                     htmlFor="att-course"
                     className="block text-xs font-semibold text-masar-muted"
-                  >
-                    Course
-                  </label>
+                  >{tr("Course")}</label>
                   <select
                     id="att-course"
                     value={selectedCourseId}
@@ -362,9 +358,7 @@ export function LecturerAttendancePanel() {
                   >
                     Geofence Radius ({radiusMeters} meters)
                   </label>
-                  <span className="text-xs font-medium text-masar-primary">
-                    Allowed: 50m – 80m
-                  </span>
+                  <span className="text-xs font-medium text-masar-primary">{tr("Allowed: 50m – 80m")}</span>
                 </div>
                 <input
                   id="att-radius"
@@ -382,7 +376,7 @@ export function LecturerAttendancePanel() {
                 <div className="flex flex-wrap items-center justify-between gap-2">
                   <span className="inline-flex items-center gap-1.5 text-xs font-semibold text-masar-text">
                     <MapPin className="h-4 w-4 text-masar-primary" aria-hidden="true" />
-                    <span>Session Center Coordinates</span>
+                    <span>{tr("Session Center Coordinates")}</span>
                   </span>
                   <button
                     type="button"
@@ -400,9 +394,7 @@ export function LecturerAttendancePanel() {
                     <label
                       htmlFor="center-lat"
                       className="block text-[11px] font-medium text-masar-muted"
-                    >
-                      Latitude
-                    </label>
+                    >{tr("Latitude")}</label>
                     <input
                       id="center-lat"
                       type="number"
@@ -410,7 +402,7 @@ export function LecturerAttendancePanel() {
                       required
                       value={centerLat}
                       onChange={(e) => setCenterLat(e.target.value)}
-                      placeholder="e.g. 30.585200"
+                      placeholder={tr("e.g. 30.585200")}
                       className="mt-1 w-full rounded-xl border border-masar-border bg-white px-3 py-2 text-sm text-masar-text focus:border-masar-primary focus:outline-none"
                     />
                   </div>
@@ -418,9 +410,7 @@ export function LecturerAttendancePanel() {
                     <label
                       htmlFor="center-lng"
                       className="block text-[11px] font-medium text-masar-muted"
-                    >
-                      Longitude
-                    </label>
+                    >{tr("Longitude")}</label>
                     <input
                       id="center-lng"
                       type="number"
@@ -428,7 +418,7 @@ export function LecturerAttendancePanel() {
                       required
                       value={centerLng}
                       onChange={(e) => setCenterLng(e.target.value)}
-                      placeholder="e.g. 31.502000"
+                      placeholder={tr("e.g. 31.502000")}
                       className="mt-1 w-full rounded-xl border border-masar-border bg-white px-3 py-2 text-sm text-masar-text focus:border-masar-primary focus:outline-none"
                     />
                   </div>
@@ -452,7 +442,7 @@ export function LecturerAttendancePanel() {
                     className="inline-flex items-center gap-2 rounded-full border border-rose-200 bg-rose-50 px-5 py-2.5 text-sm font-semibold text-rose-700 transition-colors hover:bg-rose-100"
                   >
                     <XCircle className="h-4 w-4" aria-hidden="true" />
-                    <span>Close Active Session</span>
+                    <span>{tr("Close Active Session")}</span>
                   </button>
                 ) : null}
               </div>
@@ -479,25 +469,25 @@ export function LecturerAttendancePanel() {
           <>
             <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
               <StatCard
-                label="Session Status"
+                label={tr("Session Status")}
                 value={activeSession.status === "active" ? "Active" : "Closed"}
                 sublabel={`${activeSession.course_code} · ${activeSession.radius_meters}m geofence`}
                 icon={<Clock className="h-5 w-5" />}
               />
               <StatCard
-                label="Present"
+                label={tr("Present")}
                 value={presentCount}
                 sublabel="Verified inside geofence or confirmed"
                 icon={<CheckCircle2 className="h-5 w-5" />}
               />
               <StatCard
-                label="Provisional"
+                label={tr("Provisional")}
                 value={provisionalCount}
                 sublabel="Pending lecturer confirmation"
                 icon={<ShieldAlert className="h-5 w-5" />}
               />
               <StatCard
-                label="Total Scanned"
+                label={tr("Total Scanned")}
                 value={records.length}
                 sublabel={`${absentCount} rejected / absent`}
                 icon={<Users className="h-5 w-5" />}
@@ -508,9 +498,7 @@ export function LecturerAttendancePanel() {
             <GlassCard padding="lg" className="space-y-4">
               <div className="flex flex-wrap items-center justify-between gap-2">
                 <div>
-                  <h3 className="font-heading text-lg font-semibold text-masar-text">
-                    Provisional Attendance Review Queue
-                  </h3>
+                  <h3 className="font-heading text-lg font-semibold text-masar-text">{tr("Provisional Attendance Review Queue")}</h3>
                   <p className="text-sm text-masar-muted">
                     Students outside the {activeSession.radius_meters}m radius or without location permission require lecturer review.
                   </p>
@@ -519,9 +507,7 @@ export function LecturerAttendancePanel() {
               </div>
 
               {provisionalRecords.length === 0 ? (
-                <p className="rounded-2xl border border-dashed border-masar-border bg-masar-card-elevated px-4 py-6 text-center text-sm text-masar-muted">
-                  No provisional attendance records awaiting review in this session.
-                </p>
+                <p className="rounded-2xl border border-dashed border-masar-border bg-masar-card-elevated px-4 py-6 text-center text-sm text-masar-muted">{tr("No provisional attendance records awaiting review in this session.")}</p>
               ) : (
                 <div className="space-y-3">
                   {provisionalRecords.map((rec) => (
@@ -555,7 +541,7 @@ export function LecturerAttendancePanel() {
                               [rec.id]: e.target.value,
                             }))
                           }
-                          placeholder="Optional review note"
+                          placeholder={tr("Optional review note")}
                           className="rounded-xl border border-masar-border bg-white px-3 py-1.5 text-xs text-masar-text focus:border-masar-primary focus:outline-none"
                         />
                         <button
@@ -565,7 +551,7 @@ export function LecturerAttendancePanel() {
                           className="inline-flex items-center gap-1 rounded-xl border border-emerald-200 bg-emerald-600 px-3.5 py-1.5 text-xs font-semibold text-white hover:bg-emerald-700 disabled:opacity-50"
                         >
                           <CheckCircle2 className="h-3.5 w-3.5" aria-hidden="true" />
-                          <span>Confirm</span>
+                          <span>{tr("Confirm")}</span>
                         </button>
                         <button
                           type="button"
@@ -574,7 +560,7 @@ export function LecturerAttendancePanel() {
                           className="inline-flex items-center gap-1 rounded-xl border border-rose-200 bg-rose-600 px-3.5 py-1.5 text-xs font-semibold text-white hover:bg-rose-700 disabled:opacity-50"
                         >
                           <XCircle className="h-3.5 w-3.5" aria-hidden="true" />
-                          <span>Reject</span>
+                          <span>{tr("Reject")}</span>
                         </button>
                       </div>
                     </div>
@@ -585,24 +571,20 @@ export function LecturerAttendancePanel() {
 
             {/* Full Attendance Records Table */}
             <GlassCard padding="lg" className="space-y-4">
-              <h3 className="font-heading text-lg font-semibold text-masar-text">
-                Student Attendance Records
-              </h3>
+              <h3 className="font-heading text-lg font-semibold text-masar-text">{tr("Student Attendance Records")}</h3>
 
               {records.length === 0 ? (
-                <p className="rounded-2xl border border-dashed border-masar-border bg-masar-card-elevated px-4 py-6 text-center text-sm text-masar-muted">
-                  No students have scanned into this session yet.
-                </p>
+                <p className="rounded-2xl border border-dashed border-masar-border bg-masar-card-elevated px-4 py-6 text-center text-sm text-masar-muted">{tr("No students have scanned into this session yet.")}</p>
               ) : (
                 <div className="overflow-x-auto">
                   <table className="w-full min-w-[640px] border-collapse text-start text-sm">
                     <thead>
                       <tr className="border-b border-masar-border text-xs uppercase tracking-wider text-masar-muted">
-                        <th className="py-3 pe-4 font-semibold">Student</th>
-                        <th className="py-3 pe-4 font-semibold">Status</th>
-                        <th className="py-3 pe-4 font-semibold">Distance</th>
-                        <th className="py-3 pe-4 font-semibold">Location</th>
-                        <th className="py-3 font-semibold">Scanned At</th>
+                        <th className="py-3 pe-4 font-semibold">{tr("Student")}</th>
+                        <th className="py-3 pe-4 font-semibold">{tr("Status")}</th>
+                        <th className="py-3 pe-4 font-semibold">{tr("Distance")}</th>
+                        <th className="py-3 pe-4 font-semibold">{tr("Location")}</th>
+                        <th className="py-3 font-semibold">{tr("Scanned At")}</th>
                       </tr>
                     </thead>
                     <tbody className="divide-y divide-masar-border/70">
@@ -633,9 +615,7 @@ export function LecturerAttendancePanel() {
             </GlassCard>
           </>
         ) : (
-          <GlassCard padding="lg" className="text-center text-sm text-masar-muted">
-            Open an attendance session above to generate a rotating QR code and start tracking geofenced attendance.
-          </GlassCard>
+          <GlassCard padding="lg" className="text-center text-sm text-masar-muted">{tr("Open an attendance session above to generate a rotating QR code and start tracking geofenced attendance.")}</GlassCard>
         )}
       </div>
     </DataStateWrapper>

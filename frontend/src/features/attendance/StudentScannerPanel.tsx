@@ -21,6 +21,7 @@ import type {
   ScanAttendanceResponse,
 } from "@/types/api";
 import { AttendanceStatusBadge } from "./AttendanceStatusBadge";
+import { useLanguage } from "@/i18n/LanguageContext";
 
 const QR_READER_ELEMENT_ID = "masar-student-qr-reader";
 
@@ -65,6 +66,7 @@ function captureStudentGeolocation(): Promise<GeoCaptureResult> {
 }
 
 export function StudentScannerPanel() {
+  const { tr } = useLanguage();
   const scannerRef = useRef<Html5Qrcode | null>(null);
   const isSubmittingRef = useRef<boolean>(false);
 
@@ -211,9 +213,7 @@ export function StudentScannerPanel() {
         <GlassCard padding="lg" className="lg:col-span-7 space-y-4">
           <div className="flex flex-wrap items-center justify-between gap-3">
             <div>
-              <h2 className="font-heading text-xl font-semibold text-masar-text">
-                Scan Lecture QR Code
-              </h2>
+              <h2 className="font-heading text-xl font-semibold text-masar-text">{tr("Scan Lecture QR Code")}</h2>
               <p className="mt-1 text-sm text-masar-muted">
                 Scan the lecturer&apos;s live QR code. Your browser location is verified on the server.
               </p>
@@ -226,7 +226,7 @@ export function StudentScannerPanel() {
                 className="inline-flex items-center gap-2 rounded-full border border-rose-200 bg-rose-50 px-4 py-2 text-xs font-semibold text-rose-700 hover:bg-rose-100"
               >
                 <CameraOff className="h-4 w-4" aria-hidden="true" />
-                <span>Stop Camera</span>
+                <span>{tr("Stop Camera")}</span>
               </button>
             ) : (
               <button
@@ -236,7 +236,7 @@ export function StudentScannerPanel() {
                 className="teal-gradient-bg inline-flex items-center gap-2 rounded-full px-5 py-2 text-xs font-semibold text-white disabled:opacity-60"
               >
                 <Camera className="h-4 w-4" aria-hidden="true" />
-                <span>Start QR Scanner</span>
+                <span>{tr("Start QR Scanner")}</span>
               </button>
             )}
           </div>
@@ -271,16 +271,14 @@ export function StudentScannerPanel() {
             <label
               htmlFor="manual-qr-token"
               className="block text-xs font-semibold text-masar-muted"
-            >
-              Or submit a scanned QR token directly
-            </label>
+            >{tr("Or submit a scanned QR token directly")}</label>
             <div className="flex flex-col gap-2 sm:flex-row">
               <input
                 id="manual-qr-token"
                 type="text"
                 value={manualToken}
                 onChange={(e) => setManualToken(e.target.value)}
-                placeholder="Paste live QR token..."
+                placeholder={tr("Paste live QR token...")}
                 className="flex-1 rounded-xl border border-masar-border bg-white px-3.5 py-2 text-sm text-masar-text focus:border-masar-primary focus:outline-none"
               />
               <button
@@ -297,9 +295,7 @@ export function StudentScannerPanel() {
 
         {/* Right: Attendance Result Card */}
         <GlassCard padding="lg" className="lg:col-span-5 space-y-4">
-          <h3 className="font-heading text-lg font-semibold text-masar-text">
-            Attendance Verification Result
-          </h3>
+          <h3 className="font-heading text-lg font-semibold text-masar-text">{tr("Attendance Verification Result")}</h3>
 
           {scanError ? (
             <div
@@ -308,7 +304,7 @@ export function StudentScannerPanel() {
             >
               <AlertCircle className="mt-0.5 h-5 w-5 shrink-0" aria-hidden="true" />
               <div className="space-y-1">
-                <p className="font-semibold">Check-in Rejected</p>
+                <p className="font-semibold">{tr("Check-in Rejected")}</p>
                 <p>{scanError}</p>
               </div>
             </div>
@@ -338,11 +334,11 @@ export function StudentScannerPanel() {
 
               <dl className="grid grid-cols-2 gap-3 border-t border-masar-border pt-3 text-xs">
                 <div>
-                  <dt className="text-masar-muted">Geofence Limit</dt>
+                  <dt className="text-masar-muted">{tr("Geofence Limit")}</dt>
                   <dd className="font-semibold text-masar-text">{scanResult.radius_meters} m</dd>
                 </div>
                 <div>
-                  <dt className="text-masar-muted">Server Distance</dt>
+                  <dt className="text-masar-muted">{tr("Server Distance")}</dt>
                   <dd className="font-semibold text-masar-text">
                     {scanResult.record.distance_meters !== null
                       ? `${scanResult.record.distance_meters} m`
@@ -352,13 +348,13 @@ export function StudentScannerPanel() {
                 {scanResult.updated_risk ? (
                   <>
                     <div>
-                      <dt className="text-masar-muted">Attendance Rate</dt>
+                      <dt className="text-masar-muted">{tr("Attendance Rate")}</dt>
                       <dd className="font-semibold text-masar-text">
                         {scanResult.updated_risk.attendance_rate}%
                       </dd>
                     </div>
                     <div>
-                      <dt className="text-masar-muted">Updated Risk Score</dt>
+                      <dt className="text-masar-muted">{tr("Updated Risk Score")}</dt>
                       <dd className="font-semibold text-masar-primary">
                         {scanResult.updated_risk.risk_score} ({scanResult.updated_risk.risk_level})
                       </dd>
@@ -368,18 +364,14 @@ export function StudentScannerPanel() {
               </dl>
             </div>
           ) : (
-            <div className="rounded-2xl border border-dashed border-masar-border bg-masar-card-elevated px-4 py-10 text-center text-sm text-masar-muted">
-              Scan a dynamic lecture QR code to verify your attendance inside the geofence.
-            </div>
+            <div className="rounded-2xl border border-dashed border-masar-border bg-masar-card-elevated px-4 py-10 text-center text-sm text-masar-muted">{tr("Scan a dynamic lecture QR code to verify your attendance inside the geofence.")}</div>
           )}
         </GlassCard>
       </div>
 
       {/* Student Attendance History */}
       <GlassCard padding="lg" className="space-y-4">
-        <h3 className="font-heading text-lg font-semibold text-masar-text">
-          My Attendance History
-        </h3>
+        <h3 className="font-heading text-lg font-semibold text-masar-text">{tr("My Attendance History")}</h3>
         <DataStateWrapper
           isLoading={isLoadingHistory}
           isEmpty={history.length === 0}
@@ -392,10 +384,10 @@ export function StudentScannerPanel() {
             <table className="w-full min-w-[560px] border-collapse text-start text-sm">
               <thead>
                 <tr className="border-b border-masar-border text-xs uppercase tracking-wider text-masar-muted">
-                  <th className="py-3 pe-4 font-semibold">Course</th>
-                  <th className="py-3 pe-4 font-semibold">Status</th>
-                  <th className="py-3 pe-4 font-semibold">Distance</th>
-                  <th className="py-3 font-semibold">Recorded At</th>
+                  <th className="py-3 pe-4 font-semibold">{tr("Course")}</th>
+                  <th className="py-3 pe-4 font-semibold">{tr("Status")}</th>
+                  <th className="py-3 pe-4 font-semibold">{tr("Distance")}</th>
+                  <th className="py-3 font-semibold">{tr("Recorded At")}</th>
                 </tr>
               </thead>
               <tbody className="divide-y divide-masar-border/70">

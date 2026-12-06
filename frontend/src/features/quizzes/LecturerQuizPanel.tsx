@@ -23,6 +23,7 @@ import type {
   QuizSummary,
 } from "@/types/api";
 import { QuizAnalyticsPanel } from "./QuizAnalyticsPanel";
+import { useLanguage } from "@/i18n/LanguageContext";
 
 interface DraftQuestion {
   prompt: string;
@@ -41,6 +42,7 @@ function createEmptyQuestion(): DraftQuestion {
 }
 
 export function LecturerQuizPanel() {
+  const { tr } = useLanguage();
   const [courses, setCourses] = useState<readonly CourseItem[]>([]);
   const [quizzes, setQuizzes] = useState<readonly QuizSummary[]>([]);
   const [selectedAnalytics, setSelectedAnalytics] = useState<QuizAnalyticsResponse | null>(null);
@@ -260,12 +262,8 @@ export function LecturerQuizPanel() {
           {/* Quiz Builder */}
           <GlassCard padding="lg" className="lg:col-span-7 space-y-5">
             <div>
-              <h2 className="font-heading text-xl font-semibold text-masar-text">
-                Create MCQ Quiz
-              </h2>
-              <p className="mt-1 text-sm text-masar-muted">
-                Correct answers stay strictly on the server and are never sent to students before grading.
-              </p>
+              <h2 className="font-heading text-xl font-semibold text-masar-text">{tr("Create MCQ Quiz")}</h2>
+              <p className="mt-1 text-sm text-masar-muted">{tr("Correct answers stay strictly on the server and are never sent to students before grading.")}</p>
             </div>
 
             <form onSubmit={handleCreateQuiz} className="space-y-4">
@@ -274,9 +272,7 @@ export function LecturerQuizPanel() {
                   <label
                     htmlFor="quiz-course"
                     className="block text-xs font-semibold text-masar-muted"
-                  >
-                    Course
-                  </label>
+                  >{tr("Course")}</label>
                   <select
                     id="quiz-course"
                     value={courseId}
@@ -295,9 +291,7 @@ export function LecturerQuizPanel() {
                   <label
                     htmlFor="quiz-duration"
                     className="block text-xs font-semibold text-masar-muted"
-                  >
-                    Duration (minutes)
-                  </label>
+                  >{tr("Duration (minutes)")}</label>
                   <input
                     id="quiz-duration"
                     type="number"
@@ -316,16 +310,14 @@ export function LecturerQuizPanel() {
                   <label
                     htmlFor="quiz-title"
                     className="block text-xs font-semibold text-masar-muted"
-                  >
-                    Quiz Title
-                  </label>
+                  >{tr("Quiz Title")}</label>
                   <input
                     id="quiz-title"
                     type="text"
                     required
                     value={title}
                     onChange={(e) => setTitle(e.target.value)}
-                    placeholder="e.g. Week 6 Dynamic Programming Check"
+                    placeholder={tr("e.g. Week 6 Dynamic Programming Check")}
                     className="w-full rounded-xl border border-masar-border bg-white px-3.5 py-2.5 text-sm text-masar-text focus:border-masar-primary focus:outline-none"
                   />
                 </div>
@@ -334,9 +326,7 @@ export function LecturerQuizPanel() {
                   <label
                     htmlFor="quiz-deadline"
                     className="block text-xs font-semibold text-masar-muted"
-                  >
-                    Submission Deadline (Optional)
-                  </label>
+                  >{tr("Submission Deadline (Optional)")}</label>
                   <input
                     id="quiz-deadline"
                     type="datetime-local"
@@ -351,15 +341,13 @@ export function LecturerQuizPanel() {
                 <label
                   htmlFor="quiz-desc"
                   className="block text-xs font-semibold text-masar-muted"
-                >
-                  Instructions (Optional)
-                </label>
+                >{tr("Instructions (Optional)")}</label>
                 <input
                   id="quiz-desc"
                   type="text"
                   value={description}
                   onChange={(e) => setDescription(e.target.value)}
-                  placeholder="Short instructions shown to students..."
+                  placeholder={tr("Short instructions shown to students...")}
                   className="w-full rounded-xl border border-masar-border bg-white px-3.5 py-2 text-sm text-masar-text focus:border-masar-primary focus:outline-none"
                 />
               </div>
@@ -376,7 +364,7 @@ export function LecturerQuizPanel() {
                     className="inline-flex items-center gap-1 rounded-full border border-masar-primary/40 bg-teal-50 px-3 py-1 text-xs font-semibold text-masar-primary hover:bg-teal-100"
                   >
                     <Plus className="h-3.5 w-3.5" aria-hidden="true" />
-                    <span>Add Question</span>
+                    <span>{tr("Add Question")}</span>
                   </button>
                 </div>
 
@@ -390,9 +378,7 @@ export function LecturerQuizPanel() {
                         Question {qIdx + 1}
                       </span>
                       <div className="flex items-center gap-2">
-                        <label className="text-xs text-masar-muted">
-                          Points:
-                          <input
+                        <label className="text-xs text-masar-muted">{tr("Points:")}<input
                             type="number"
                             min={1}
                             max={100}
@@ -421,21 +407,19 @@ export function LecturerQuizPanel() {
                       required
                       value={q.prompt}
                       onChange={(e) => updateQuestion(qIdx, { prompt: e.target.value })}
-                      placeholder="Enter question prompt..."
+                      placeholder={tr("Enter question prompt...")}
                       className="w-full rounded-xl border border-masar-border bg-white px-3.5 py-2 text-sm text-masar-text focus:border-masar-primary focus:outline-none"
                     />
 
                     <div className="space-y-2">
                       <div className="flex items-center justify-between text-[11px] text-masar-muted">
-                        <span>Options (select the correct answer)</span>
+                        <span>{tr("Options (select the correct answer)")}</span>
                         {q.options.length < 6 ? (
                           <button
                             type="button"
                             onClick={() => addOption(qIdx)}
                             className="font-semibold text-masar-primary hover:underline"
-                          >
-                            + Add option
-                          </button>
+                          >{tr("+ Add option")}</button>
                         ) : null}
                       </div>
 
@@ -476,14 +460,10 @@ export function LecturerQuizPanel() {
 
           {/* Quiz List */}
           <GlassCard padding="lg" className="lg:col-span-5 space-y-4">
-            <h3 className="font-heading text-lg font-semibold text-masar-text">
-              Your Course Quizzes
-            </h3>
+            <h3 className="font-heading text-lg font-semibold text-masar-text">{tr("Your Course Quizzes")}</h3>
 
             {quizzes.length === 0 ? (
-              <p className="rounded-2xl border border-dashed border-masar-border bg-masar-card-elevated px-4 py-8 text-center text-sm text-masar-muted">
-                No quizzes created yet. Use the builder to create your first MCQ quiz.
-              </p>
+              <p className="rounded-2xl border border-dashed border-masar-border bg-masar-card-elevated px-4 py-8 text-center text-sm text-masar-muted">{tr("No quizzes created yet. Use the builder to create your first MCQ quiz.")}</p>
             ) : (
               <div className="space-y-3">
                 {quizzes.map((qz) => (

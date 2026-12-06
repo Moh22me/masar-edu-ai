@@ -78,10 +78,11 @@ const HERO_ROWS = [
 ];
 
 export function LandingHero() {
+  const { tr } = useLanguage();
   const { t } = useLanguage();
 
   return (
-    <section aria-label="Platform hero" className="ink-shell animate-masar-fade px-6 py-9 sm:px-10 sm:py-12 lg:px-14 lg:py-14">
+    <section aria-label={tr("Platform hero")} className="ink-shell animate-masar-fade px-6 py-9 sm:px-10 sm:py-12 lg:px-14 lg:py-14">
       <div className="grid items-center gap-10 lg:grid-cols-12 lg:gap-8">
         <div className="lg:col-span-6 xl:col-span-6">
           <span className="chip-ink">
@@ -164,7 +165,7 @@ export function LandingHero() {
                     <div className="flex items-center justify-between gap-2">
                       <div className="min-w-0">
                         <p className="truncate text-[12px] font-semibold text-white">{row.code}</p>
-                        <p className="truncate text-[10px] text-slate-400">{row.meta}</p>
+                        <p className="truncate text-[10px] text-slate-400">{tr(row.meta)}</p>
                       </div>
                       <div className="flex items-center gap-2">
                         <span className="font-heading text-sm font-bold text-white">{row.score}</span>
@@ -204,10 +205,11 @@ export function LandingHero() {
 }
 
 export function SignalStrip() {
+  const { tr } = useLanguage();
   const { t } = useLanguage();
 
   return (
-    <section aria-label="Core platform pillars" className="grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
+    <section aria-label={tr("Core platform pillars")} className="grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
       {t.landing.pillars.map((pillar, index) => {
         const Icon = PILLAR_ICONS[index] ?? Layers;
         const accent = PILLAR_ACCENTS[index] ?? PILLAR_ACCENTS[0];
@@ -233,10 +235,10 @@ export function SignalStrip() {
 }
 
 export function PlatformModulesGrid() {
-  const { t } = useLanguage();
+  const { t, tr } = useLanguage();
 
   return (
-    <section id="modules" aria-label="Platform modules" className="scroll-mt-24 space-y-7">
+    <section id="modules" aria-label={tr("Platform modules")} className="scroll-mt-24 space-y-7">
       <div className="flex flex-col gap-4 sm:flex-row sm:items-end sm:justify-between">
         <SectionHeader
           as="h2"
@@ -328,10 +330,11 @@ export function PlatformModulesGrid() {
 }
 
 export function HowItWorksSection() {
+  const { tr } = useLanguage();
   const { t } = useLanguage();
 
   return (
-    <section aria-label="How Masar EDU works" className="space-y-7">
+    <section aria-label={tr("How Masar EDU works")} className="space-y-7">
       <SectionHeader
         as="h2"
         eyebrow={t.landing.howEyebrow}
@@ -367,8 +370,8 @@ export function HowItWorksSection() {
               </div>
 
               <div className="space-y-2 text-start">
-                <h3 className="font-heading text-base font-bold text-masar-text">{step.title}</h3>
-                <p className="text-sm leading-relaxed text-masar-muted">{step.description}</p>
+                <h3 className="font-heading text-base font-bold text-masar-text">{tr(step.title)}</h3>
+                <p className="text-sm leading-relaxed text-masar-muted">{tr(step.description)}</p>
               </div>
             </GlassCard>
           );

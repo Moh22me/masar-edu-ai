@@ -18,6 +18,7 @@ import type {
   DepartmentRiskPoint,
   WeeklyRiskPoint,
 } from "@/types/api";
+import { useLanguage } from "@/i18n/LanguageContext";
 
 export interface AdminChartsGridProps {
   readonly weeklyTrend: readonly WeeklyRiskPoint[];
@@ -45,6 +46,7 @@ export function AdminChartsGrid({
   departmentBreakdown,
   topCourses,
 }: AdminChartsGridProps) {
+  const { tr } = useLanguage();
   const courseChartData = topCourses.map((course) => ({
     ...course,
     label: `${course.course_code}`,
@@ -53,16 +55,12 @@ export function AdminChartsGrid({
   }));
 
   return (
-    <section aria-label="Faculty analytics visualizations" className="grid gap-5 lg:grid-cols-12">
+    <section aria-label={tr("Faculty analytics visualizations")} className="grid gap-5 lg:grid-cols-12">
       {/* Chart 1: Weekly High-Risk Students Trend (Weeks 1-12) */}
       <GlassCard padding="md" className="space-y-4 lg:col-span-7">
         <div className="space-y-1 text-start">
-          <h3 className="font-heading text-base font-semibold text-masar-text">
-            Weekly High-Risk Students Trend
-          </h3>
-          <p className="text-xs text-masar-muted">
-            High-risk and medium-risk trajectory across Weeks 1–12.
-          </p>
+          <h3 className="font-heading text-base font-semibold text-masar-text">{tr("Weekly High-Risk Students Trend")}</h3>
+          <p className="text-xs text-masar-muted">{tr("High-risk and medium-risk trajectory across Weeks 1–12.")}</p>
         </div>
 
         <div className="h-72 w-full">
@@ -126,12 +124,8 @@ export function AdminChartsGrid({
       {/* Chart 2: Risk Distribution by Department */}
       <GlassCard padding="md" className="space-y-4 lg:col-span-5">
         <div className="space-y-1 text-start">
-          <h3 className="font-heading text-base font-semibold text-masar-text">
-            Risk Distribution by Department
-          </h3>
-          <p className="text-xs text-masar-muted">
-            Stacked student risk profile across CS, IS, IT, and AI departments.
-          </p>
+          <h3 className="font-heading text-base font-semibold text-masar-text">{tr("Risk Distribution by Department")}</h3>
+          <p className="text-xs text-masar-muted">{tr("Stacked student risk profile across CS, IS, IT, and AI departments.")}</p>
         </div>
 
         <div className="h-72 w-full">
@@ -173,16 +167,10 @@ export function AdminChartsGrid({
       <GlassCard padding="md" className="space-y-4 lg:col-span-12">
         <div className="flex flex-wrap items-center justify-between gap-2 text-start">
           <div className="space-y-1">
-            <h3 className="font-heading text-base font-semibold text-masar-text">
-              Top 5 Struggling Courses by High-Risk Students
-            </h3>
-            <p className="text-xs text-masar-muted">
-              Courses with the highest concentration of high-priority students this term.
-            </p>
+            <h3 className="font-heading text-base font-semibold text-masar-text">{tr("Top 5 Struggling Courses by High-Risk Students")}</h3>
+            <p className="text-xs text-masar-muted">{tr("Courses with the highest concentration of high-priority students this term.")}</p>
           </div>
-          <span className="text-xs font-medium text-masar-cyan">
-            Sorted by High-Risk Count
-          </span>
+          <span className="text-xs font-medium text-masar-cyan">{tr("Sorted by High-Risk Count")}</span>
         </div>
 
         <div className="space-y-3 pt-1">

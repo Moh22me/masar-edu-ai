@@ -3,6 +3,7 @@
 import { Clock, Lock, ShieldCheck, User, X } from "lucide-react";
 import { GlassCard, RiskBadge } from "@/components/ui";
 import type { AuditLogEntry, InterventionCase } from "@/types/api";
+import { useLanguage } from "@/i18n/LanguageContext";
 
 export interface AuditTrailDrawerProps {
   readonly intervention: InterventionCase | null;
@@ -29,6 +30,7 @@ function formatAuditTimestamp(iso: string): string {
 }
 
 export function AuditTrailDrawer({ intervention, onClose }: AuditTrailDrawerProps) {
+  const { tr } = useLanguage();
   if (!intervention) {
     return null;
   }
@@ -42,7 +44,7 @@ export function AuditTrailDrawer({ intervention, onClose }: AuditTrailDrawerProp
     >
       <button
         type="button"
-        aria-label="Close audit trail"
+        aria-label={tr("Close audit trail")}
         onClick={onClose}
         className="flex-1 cursor-default"
       />
@@ -51,9 +53,7 @@ export function AuditTrailDrawer({ intervention, onClose }: AuditTrailDrawerProp
         <div className="flex items-start justify-between gap-4 border-b border-masar-border pb-4">
           <div className="space-y-1 text-start">
             <div className="flex flex-wrap items-center gap-2">
-              <h2 className="font-heading text-lg font-bold text-masar-text">
-                Intervention Audit Trail
-              </h2>
+              <h2 className="font-heading text-lg font-bold text-masar-text">{tr("Intervention Audit Trail")}</h2>
               <RiskBadge level={intervention.risk_level} size="sm" />
             </div>
             <p className="text-xs text-masar-muted">
@@ -64,7 +64,7 @@ export function AuditTrailDrawer({ intervention, onClose }: AuditTrailDrawerProp
           <button
             type="button"
             onClick={onClose}
-            aria-label="Close audit trail"
+            aria-label={tr("Close audit trail")}
             className="rounded-xl border border-masar-border bg-masar-card p-2 text-masar-muted hover:text-masar-text"
           >
             <X className="h-4 w-4" aria-hidden="true" />
@@ -75,9 +75,7 @@ export function AuditTrailDrawer({ intervention, onClose }: AuditTrailDrawerProp
         <div className="mt-4 flex items-start gap-2.5 rounded-xl border border-masar-primary/30 bg-masar-primary/10 p-3.5 text-start">
           <Lock className="mt-0.5 h-4 w-4 shrink-0 text-masar-primary" aria-hidden="true" />
           <div className="space-y-1">
-            <p className="text-xs font-semibold text-masar-text">
-              No student message is sent prior to advisor approval.
-            </p>
+            <p className="text-xs font-semibold text-masar-text">{tr("No student message is sent prior to advisor approval.")}</p>
             <p className="text-xs text-masar-muted">
               Notification status:{" "}
               <strong className="text-masar-cyan">

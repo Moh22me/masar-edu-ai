@@ -3,37 +3,39 @@
 import { AlertTriangle, Award, BarChart3, CheckCircle2, Users } from "lucide-react";
 import { GlassCard, StatCard } from "@/components/ui";
 import type { QuizAnalyticsResponse } from "@/types/api";
+import { useLanguage } from "@/i18n/LanguageContext";
 
 export interface QuizAnalyticsPanelProps {
   readonly analytics: QuizAnalyticsResponse;
 }
 
 export function QuizAnalyticsPanel({ analytics }: QuizAnalyticsPanelProps) {
+  const { tr } = useLanguage();
   const hardestTop = analytics.hardest_questions[0];
 
   return (
     <div className="space-y-6">
       <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
         <StatCard
-          label="Students Submitted"
+          label={tr("Students Submitted")}
           value={analytics.submission_count}
           sublabel={`Out of ${analytics.enrolled_count} enrolled`}
           icon={<Users className="h-5 w-5" />}
         />
         <StatCard
-          label="Average Score"
+          label={tr("Average Score")}
           value={`${analytics.average_percentage}%`}
           sublabel={`${analytics.average_score} pts mean`}
           icon={<Award className="h-5 w-5" />}
         />
         <StatCard
-          label="Questions Analyzed"
+          label={tr("Questions Analyzed")}
           value={analytics.question_performance.length}
           sublabel={`${analytics.quiz.course_code} · ${analytics.quiz.duration_minutes}m`}
           icon={<BarChart3 className="h-5 w-5" />}
         />
         <StatCard
-          label="Hardest Question"
+          label={tr("Hardest Question")}
           value={hardestTop ? `${hardestTop.accuracy_percentage}%` : "—"}
           sublabel={
             hardestTop
@@ -47,11 +49,9 @@ export function QuizAnalyticsPanel({ analytics }: QuizAnalyticsPanelProps) {
       {/* Hardest Questions & Question-Level Performance */}
       <div className="grid gap-6 lg:grid-cols-12">
         <GlassCard padding="lg" className="lg:col-span-5 space-y-4">
-          <h3 className="font-heading text-lg font-semibold text-masar-text">
-            Hardest Questions
-          </h3>
+          <h3 className="font-heading text-lg font-semibold text-masar-text">{tr("Hardest Questions")}</h3>
           {analytics.hardest_questions.length === 0 ? (
-            <p className="text-sm text-masar-muted">No questions available.</p>
+            <p className="text-sm text-masar-muted">{tr("No questions available.")}</p>
           ) : (
             <div className="space-y-3">
               {analytics.hardest_questions.map((q) => (
@@ -77,11 +77,9 @@ export function QuizAnalyticsPanel({ analytics }: QuizAnalyticsPanelProps) {
         </GlassCard>
 
         <GlassCard padding="lg" className="lg:col-span-7 space-y-4">
-          <h3 className="font-heading text-lg font-semibold text-masar-text">
-            Question-Level Performance
-          </h3>
+          <h3 className="font-heading text-lg font-semibold text-masar-text">{tr("Question-Level Performance")}</h3>
           {analytics.question_performance.length === 0 ? (
-            <p className="text-sm text-masar-muted">No question performance data yet.</p>
+            <p className="text-sm text-masar-muted">{tr("No question performance data yet.")}</p>
           ) : (
             <div className="space-y-4">
               {analytics.question_performance.map((q) => (
@@ -136,22 +134,18 @@ export function QuizAnalyticsPanel({ analytics }: QuizAnalyticsPanelProps) {
 
       {/* Student Results Table */}
       <GlassCard padding="lg" className="space-y-4">
-        <h3 className="font-heading text-lg font-semibold text-masar-text">
-          Student Results
-        </h3>
+        <h3 className="font-heading text-lg font-semibold text-masar-text">{tr("Student Results")}</h3>
         {analytics.student_results.length === 0 ? (
-          <p className="rounded-2xl border border-dashed border-masar-border bg-masar-card-elevated px-4 py-6 text-center text-sm text-masar-muted">
-            No student submissions recorded for this quiz yet.
-          </p>
+          <p className="rounded-2xl border border-dashed border-masar-border bg-masar-card-elevated px-4 py-6 text-center text-sm text-masar-muted">{tr("No student submissions recorded for this quiz yet.")}</p>
         ) : (
           <div className="overflow-x-auto">
             <table className="w-full min-w-[560px] border-collapse text-start text-sm">
               <thead>
                 <tr className="border-b border-masar-border text-xs uppercase tracking-wider text-masar-muted">
-                  <th className="py-3 pe-4 font-semibold">Student</th>
-                  <th className="py-3 pe-4 font-semibold">Score</th>
-                  <th className="py-3 pe-4 font-semibold">Percentage</th>
-                  <th className="py-3 font-semibold">Submitted At</th>
+                  <th className="py-3 pe-4 font-semibold">{tr("Student")}</th>
+                  <th className="py-3 pe-4 font-semibold">{tr("Score")}</th>
+                  <th className="py-3 pe-4 font-semibold">{tr("Percentage")}</th>
+                  <th className="py-3 font-semibold">{tr("Submitted At")}</th>
                 </tr>
               </thead>
               <tbody className="divide-y divide-masar-border/70">

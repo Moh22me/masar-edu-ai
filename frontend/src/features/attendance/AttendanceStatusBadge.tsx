@@ -1,5 +1,6 @@
 import { AlertCircle, CheckCircle2, XCircle, type LucideIcon } from "lucide-react";
 import { cn } from "@/lib/cn";
+import { useLanguage } from "@/i18n/LanguageContext";
 import type { AttendanceStatus } from "@/types/api";
 
 export interface AttendanceStatusBadgeProps {
@@ -29,6 +30,7 @@ export function AttendanceStatusBadge({
   status,
   className,
 }: AttendanceStatusBadgeProps) {
+  const { tr } = useLanguage();
   const config = STATUS_STYLE_MAP[status];
   const Icon = config.icon;
 
@@ -41,7 +43,7 @@ export function AttendanceStatusBadge({
       )}
     >
       <Icon className="h-3.5 w-3.5 shrink-0" aria-hidden="true" />
-      <span>{status}</span>
+      <span>{tr(status)}</span>
     </span>
   );
 }

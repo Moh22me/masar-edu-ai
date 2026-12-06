@@ -60,6 +60,7 @@ function downloadSummaryCsv(summary: AdminSummaryResponse): void {
 }
 
 export function AdminDashboardWorkspace() {
+  const { tr } = useLanguage();
   const { t } = useLanguage();
   const [selectedTerm, setSelectedTerm] = useState<string>("Fall 2026");
   const [reloadTick, setReloadTick] = useState<number>(0);
@@ -171,7 +172,7 @@ export function AdminDashboardWorkspace() {
           <div className="space-y-8">
             {/* 4 KPI Cards */}
             <section
-              aria-label="Faculty KPI overview"
+              aria-label={tr("Faculty KPI overview")}
               className="grid gap-4 sm:grid-cols-2 lg:grid-cols-4"
             >
               <StatCard
@@ -225,7 +226,7 @@ export function AdminDashboardWorkspace() {
             />
 
             {/* High-Impact Cohort Table (Privacy-Masked Identifiers) */}
-            <section aria-label="High-impact cohort table" className="space-y-3">
+            <section aria-label={tr("High-impact cohort table")} className="space-y-3">
               <div className="flex flex-wrap items-end justify-between gap-3">
                 <div className="space-y-1 text-start">
                   <h2 className="font-heading text-xl font-bold text-masar-text">
@@ -244,11 +245,11 @@ export function AdminDashboardWorkspace() {
                   <table className="w-full min-w-[820px] border-collapse text-start">
                     <thead>
                       <tr className="border-b border-masar-border bg-masar-bg/60 text-xs font-semibold uppercase tracking-wider text-masar-muted">
-                        <th className="px-4 py-3.5 text-start">Cohort ID</th>
-                        <th className="px-4 py-3.5 text-start">Dept & Course</th>
-                        <th className="px-4 py-3.5 text-start">Priority & Level</th>
-                        <th className="px-4 py-3.5 text-start">Academic Impact</th>
-                        <th className="px-4 py-3.5 text-start">Suggested Decision</th>
+                        <th className="px-4 py-3.5 text-start">{tr("Cohort ID")}</th>
+                        <th className="px-4 py-3.5 text-start">{tr("Dept & Course")}</th>
+                        <th className="px-4 py-3.5 text-start">{tr("Priority & Level")}</th>
+                        <th className="px-4 py-3.5 text-start">{tr("Academic Impact")}</th>
+                        <th className="px-4 py-3.5 text-start">{tr("Suggested Decision")}</th>
                       </tr>
                     </thead>
                     <tbody className="divide-y divide-masar-border/70 text-sm">

@@ -1,3 +1,5 @@
+"use client";
+
 import {
   Activity,
   CheckCircle2,
@@ -6,6 +8,7 @@ import {
   type LucideIcon,
 } from "lucide-react";
 import { GlassCard } from "@/components/ui";
+import { useLanguage } from "@/i18n/LanguageContext";
 
 interface LifecycleStep {
   readonly number: string;
@@ -42,15 +45,12 @@ const STEPS: readonly LifecycleStep[] = [
 ];
 
 export function LifecycleSteps() {
+  const { tr } = useLanguage();
   return (
     <GlassCard padding="md" className="space-y-4">
       <div className="flex flex-wrap items-center justify-between gap-2">
-        <h2 className="font-heading text-base font-semibold text-masar-text">
-          How a case moves
-        </h2>
-        <span className="text-xs font-medium text-masar-primary">
-          Human-in-the-Loop Governance
-        </span>
+        <h2 className="font-heading text-base font-semibold text-masar-text">{tr("How a case moves")}</h2>
+        <span className="text-xs font-medium text-masar-primary">{tr("Human-in-the-Loop Governance")}</span>
       </div>
 
       <div className="grid gap-3 sm:grid-cols-2 lg:grid-cols-4">
@@ -66,11 +66,11 @@ export function LifecycleSteps() {
                   <span className="flex h-6 w-6 items-center justify-center rounded-full bg-masar-primary/15 text-xs font-bold text-masar-primary">
                     {step.number}
                   </span>
-                  <span>{step.label}</span>
+                  <span>{tr(step.label)}</span>
                 </span>
                 <Icon className="h-4 w-4 text-masar-cyan" aria-hidden="true" />
               </div>
-              <p className="text-xs leading-relaxed text-masar-muted">{step.description}</p>
+              <p className="text-xs leading-relaxed text-masar-muted">{tr(step.description)}</p>
             </div>
           );
         })}

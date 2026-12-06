@@ -4,6 +4,7 @@ import { useState, type FormEvent } from "react";
 import { AlertCircle, X, XCircle } from "lucide-react";
 import { GlassCard } from "@/components/ui";
 import type { InterventionCase } from "@/types/api";
+import { useLanguage } from "@/i18n/LanguageContext";
 
 export interface RejectReasonModalProps {
   readonly intervention: InterventionCase | null;
@@ -18,6 +19,7 @@ export function RejectReasonModal({
   onCancel,
   onConfirm,
 }: RejectReasonModalProps) {
+  const { tr } = useLanguage();
   const [reason, setReason] = useState<string>("");
   const [validationError, setValidationError] = useState<string | null>(null);
 
@@ -51,9 +53,7 @@ export function RejectReasonModal({
               <XCircle className="h-5 w-5" aria-hidden="true" />
             </div>
             <div>
-              <h2 className="font-heading text-lg font-bold text-masar-text">
-                Reject Recommended Intervention
-              </h2>
+              <h2 className="font-heading text-lg font-bold text-masar-text">{tr("Reject Recommended Intervention")}</h2>
               <p className="mt-0.5 text-xs text-masar-muted">
                 {intervention.student_name} · {intervention.course_code} ({intervention.course_name})
               </p>
@@ -63,7 +63,7 @@ export function RejectReasonModal({
           <button
             type="button"
             onClick={onCancel}
-            aria-label="Close modal"
+            aria-label={tr("Close modal")}
             className="rounded-xl border border-masar-border bg-masar-card p-1.5 text-masar-muted hover:text-masar-text"
           >
             <X className="h-4 w-4" aria-hidden="true" />
@@ -71,14 +71,13 @@ export function RejectReasonModal({
         </div>
 
         <div className="rounded-xl border border-masar-border/80 bg-masar-bg/70 p-3 text-xs text-masar-muted text-start">
-          <strong className="text-masar-text">Proposed Action:</strong>{" "}
+          <strong className="text-masar-text">{tr("Proposed Action:")}</strong>{" "}
           {intervention.recommended_action}
         </div>
 
         <form onSubmit={handleSubmit} className="space-y-4">
           <div className="space-y-1.5 text-start">
-            <label htmlFor="reject-reason" className="block text-xs font-medium text-masar-text">
-              Written Rejection Reason <span className="text-risk-high">*</span>
+            <label htmlFor="reject-reason" className="block text-xs font-medium text-masar-text">{tr("Written Rejection Reason")}<span className="text-risk-high">*</span>
             </label>
             <textarea
               id="reject-reason"
@@ -89,7 +88,7 @@ export function RejectReasonModal({
                 setReason(e.target.value);
                 if (validationError) setValidationError(null);
               }}
-              placeholder="Explain why this recommendation should not be sent (e.g., student already enrolled in peer tutoring)..."
+              placeholder={tr("Explain why this recommendation should not be sent (e.g., student already enrolled in peer tutoring)...")}
               className="w-full rounded-xl border border-masar-border bg-masar-bg/80 p-3 text-sm text-masar-text placeholder:text-masar-muted/60 focus:border-masar-primary focus:outline-none focus:ring-2 focus:ring-masar-primary/30"
             />
           </div>
@@ -110,9 +109,7 @@ export function RejectReasonModal({
               onClick={onCancel}
               disabled={isSubmitting}
               className="rounded-xl border border-masar-border bg-masar-card px-4 py-2 text-xs font-semibold text-masar-muted transition-colors hover:text-masar-text"
-            >
-              Cancel
-            </button>
+            >{tr("Cancel")}</button>
             <button
               type="submit"
               disabled={isSubmitting}
