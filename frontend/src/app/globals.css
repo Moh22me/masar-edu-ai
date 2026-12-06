@@ -5,18 +5,18 @@
   /* Masar EDU — Academic Intelligence Design System */
 
   /* Surfaces */
-  --masar-bg: #f5f7fc;
+  --masar-bg: #f1f7f9;
   --masar-card: #ffffff;
-  --masar-card-elevated: #eef2f9;
-  --masar-border: #e2e8f2;
-  --masar-border-strong: #cfd9e8;
+  --masar-card-elevated: #edf5f7;
+  --masar-border: #e1ecef;
+  --masar-border-strong: #ccdee3;
 
   /* Ink scale (deep navy used for dark surfaces and headings) */
   --masar-ink: #0a1424;
   --masar-ink-soft: #132138;
-  --masar-text: #0d1a2d;
-  --masar-muted: #5b6b85;
-  --masar-faint: #8a97ac;
+  --masar-text: #0e1f2c;
+  --masar-muted: #54697a;
+  --masar-faint: #8698a6;
 
   /* Brand — teal / cyan academic pathway */
   --masar-primary: #0f9488;
@@ -39,9 +39,9 @@
 
   /* Elevation */
   --shadow-xs: 0 1px 2px rgba(10, 20, 36, 0.05);
-  --shadow-sm: 0 1px 2px rgba(10, 20, 36, 0.04), 0 8px 24px -18px rgba(10, 20, 36, 0.35);
-  --shadow-md: 0 2px 4px rgba(10, 20, 36, 0.04), 0 18px 40px -24px rgba(10, 20, 36, 0.4);
-  --shadow-lg: 0 30px 60px -30px rgba(10, 20, 36, 0.45);
+  --shadow-sm: 0 1px 2px rgba(15, 40, 50, 0.04), 0 10px 26px -22px rgba(15, 40, 50, 0.2);
+  --shadow-md: 0 1px 2px rgba(15, 40, 50, 0.05), 0 18px 40px -28px rgba(15, 40, 50, 0.24);
+  --shadow-lg: 0 30px 60px -34px rgba(15, 40, 50, 0.28);
 }
 
 @theme inline {
@@ -110,17 +110,23 @@
     text-rendering: optimizeLegibility;
   }
 
-  /* Ambient page wash: soft teal / indigo light so flat pages stop looking grey */
+  /* Direction B — Neural Mesh: the mark dissolves into a node/line field that
+     carries down the page behind the cards and fades as it travels. */
   body::before {
     content: "";
     position: fixed;
     inset: 0;
     z-index: -1;
     pointer-events: none;
-    background:
-      radial-gradient(ellipse 60% 45% at 8% -5%, rgba(45, 212, 191, 0.18), transparent 70%),
-      radial-gradient(ellipse 55% 40% at 100% 0%, rgba(99, 102, 241, 0.14), transparent 70%),
-      radial-gradient(ellipse 70% 50% at 50% 105%, rgba(8, 145, 178, 0.1), transparent 75%);
+    background-image:
+      radial-gradient(ellipse 52% 38% at 88% -6%, rgba(45, 212, 191, 0.17), transparent 68%),
+      radial-gradient(ellipse 58% 42% at 2% -4%, rgba(8, 145, 178, 0.09), transparent 70%),
+      url("/brand/neural-mesh.svg");
+    background-repeat: no-repeat, no-repeat, no-repeat;
+    background-position: center, center, right -150px top -70px;
+    background-size: auto, auto, 1500px auto;
+    -webkit-mask-image: linear-gradient(180deg, #000 0%, rgba(0, 0, 0, 0.72) 40%, rgba(0, 0, 0, 0.22) 70%, transparent 94%);
+    mask-image: linear-gradient(180deg, #000 0%, rgba(0, 0, 0, 0.72) 40%, rgba(0, 0, 0, 0.22) 70%, transparent 94%);
   }
 
   h1,
@@ -194,12 +200,12 @@
   position: relative;
   overflow: hidden;
   border-radius: 1.75rem;
-  border: 1px solid rgba(207, 217, 232, 0.9);
+  border: 1px solid rgba(204, 222, 227, 0.9);
   background:
-    radial-gradient(ellipse 55% 120% at 100% 0%, rgba(45, 212, 191, 0.16), transparent 62%),
-    radial-gradient(ellipse 45% 110% at 0% 100%, rgba(99, 102, 241, 0.1), transparent 65%),
-    linear-gradient(180deg, #ffffff 0%, #fbfdff 100%);
-  box-shadow: var(--shadow-sm);
+    radial-gradient(ellipse 55% 120% at 100% 0%, rgba(45, 212, 191, 0.11), transparent 62%),
+    radial-gradient(ellipse 45% 110% at 0% 100%, rgba(8, 145, 178, 0.06), transparent 65%),
+    linear-gradient(180deg, #ffffff 0%, #fcfefe 100%);
+  box-shadow: 0 1px 2px rgba(15, 40, 50, 0.04), 0 18px 44px -38px rgba(15, 40, 50, 0.3);
 }
 
 .hero-shell::after {
@@ -208,11 +214,11 @@
   inset: 0;
   pointer-events: none;
   background-image:
-    linear-gradient(to right, rgba(13, 26, 45, 0.045) 1px, transparent 1px),
-    linear-gradient(to bottom, rgba(13, 26, 45, 0.045) 1px, transparent 1px);
+    linear-gradient(to right, rgba(13, 26, 45, 0.035) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(13, 26, 45, 0.035) 1px, transparent 1px);
   background-size: 34px 34px;
   mask-image: radial-gradient(ellipse 70% 80% at 85% 10%, black, transparent 75%);
-  opacity: 0.55;
+  opacity: 0.4;
 }
 
 /* Dark ink shell (landing hero, footer, CTA band) */
@@ -700,4 +706,100 @@
     background-size: 640px;
     opacity: 0.24;
   }
+}
+
+/* ------------------------------------------------------------------ *
+ * Direction B — Neural Mesh: the ink hero band turns into a light card
+ * (light theme only; the dark theme keeps the ink shell untouched)
+ * ------------------------------------------------------------------ */
+
+:root:not([data-theme="dark"]) .ink-shell {
+  color: var(--masar-text);
+  border: 1px solid rgba(204, 222, 227, 0.9);
+  background:
+    radial-gradient(ellipse 55% 120% at 100% 0%, rgba(45, 212, 191, 0.12), transparent 62%),
+    radial-gradient(ellipse 45% 110% at 0% 100%, rgba(8, 145, 178, 0.06), transparent 65%),
+    linear-gradient(180deg, #ffffff 0%, #fbfefe 100%);
+  box-shadow: 0 1px 2px rgba(15, 40, 50, 0.04), 0 18px 44px -38px rgba(15, 40, 50, 0.3);
+}
+
+:root:not([data-theme="dark"]) .ink-shell::after {
+  background-image:
+    linear-gradient(to right, rgba(13, 26, 45, 0.035) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(13, 26, 45, 0.035) 1px, transparent 1px);
+  opacity: 0.4;
+}
+
+:root:not([data-theme="dark"]) .ink-shell h1,
+:root:not([data-theme="dark"]) .ink-shell h2,
+:root:not([data-theme="dark"]) .ink-shell h3 {
+  color: var(--masar-text);
+}
+
+:root:not([data-theme="dark"]) .ink-shell h1 .bg-clip-text,
+:root:not([data-theme="dark"]) .ink-shell h2 .bg-clip-text {
+  background-image: linear-gradient(90deg, #0f9488 0%, #0891b2 55%, #0e7490 100%);
+}
+
+:root:not([data-theme="dark"]) .ink-shell p,
+:root:not([data-theme="dark"]) .ink-shell .text-slate-200,
+:root:not([data-theme="dark"]) .ink-shell .text-slate-300,
+:root:not([data-theme="dark"]) .ink-shell .text-slate-300\/90,
+:root:not([data-theme="dark"]) .ink-shell .text-slate-400 {
+  color: var(--masar-muted);
+}
+
+/* inner decision-engine panel: light surface instead of a translucent dark one */
+:root:not([data-theme="dark"]) .ink-shell .bg-white\/5,
+:root:not([data-theme="dark"]) .ink-shell .bg-white\/10 {
+  background-color: #f5fafb;
+}
+
+:root:not([data-theme="dark"]) .ink-shell .border-white\/10,
+:root:not([data-theme="dark"]) .ink-shell .border-white\/20 {
+  border-color: #dcebef;
+}
+
+:root:not([data-theme="dark"]) .ink-shell .border-white\/40 {
+  border-color: rgba(15, 148, 136, 0.35);
+}
+
+/* the outline CTA reads as ink-on-white in light mode */
+:root:not([data-theme="dark"]) .ink-shell a:not(.teal-gradient-bg),
+:root:not([data-theme="dark"]) .ink-shell button:not(.teal-gradient-bg) {
+  color: var(--masar-text);
+}
+
+/* Light-mode ink shell: any white-on-ink text and translucent white fills flip to ink-on-white */
+:root:not([data-theme="dark"]) .ink-shell .text-white:not(.teal-gradient-bg),
+:root:not([data-theme="dark"]) .ink-shell h4,
+:root:not([data-theme="dark"]) .ink-shell h5,
+:root:not([data-theme="dark"]) .ink-shell strong {
+  color: var(--masar-text);
+}
+
+:root:not([data-theme="dark"]) .ink-shell .text-teal-200,
+:root:not([data-theme="dark"]) .ink-shell .text-teal-300,
+:root:not([data-theme="dark"]) .ink-shell .text-cyan-200 {
+  color: #0f766e;
+}
+
+:root:not([data-theme="dark"]) .ink-shell [class*="bg-white/"] {
+  background-color: #f4fafb;
+}
+
+:root:not([data-theme="dark"]) .ink-shell [class*="border-white/"] {
+  border-color: #dcebef;
+}
+
+:root:not([data-theme="dark"]) .ink-shell [class*="bg-slate-9"],
+:root:not([data-theme="dark"]) .ink-shell [class*="bg-masar-ink"] {
+  background-color: #ffffff;
+}
+
+/* Light-mode eyebrow chip inside the hero: teal on tinted white, readable */
+:root:not([data-theme="dark"]) .ink-shell .chip-ink {
+  color: #0f766e;
+  border-color: rgba(15, 148, 136, 0.28);
+  background-color: #f2fbf9;
 }
