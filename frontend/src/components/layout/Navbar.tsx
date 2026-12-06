@@ -91,7 +91,7 @@ export function Navbar() {
 
   return (
     <header className="sticky top-0 z-50 border-b border-masar-border/80 bg-white/85 backdrop-blur-xl">
-      <div className="mx-auto flex h-16 max-w-7xl 2xl:max-w-[1680px] items-center justify-between gap-3 px-4 sm:px-6 lg:px-8">
+      <div className="mx-auto flex h-16 max-w-7xl 2xl:max-w-[1680px] items-center justify-between gap-3 px-4 sm:px-6 lg:px-8 xl:max-w-[86rem]">
         {/* Brand + primary nav travel together so the bar never splits its own edges */}
         <div className="flex min-w-0 items-center gap-3 xl:gap-5">
         <Link
@@ -112,7 +112,7 @@ export function Navbar() {
         {/* Desktop navigation */}
         <nav
           aria-label={tr("Primary navigation")}
-          className="hidden min-w-0 items-center gap-0 rounded-full border border-masar-border/80 bg-masar-card-elevated/60 p-1 lg:flex"
+          className="hidden min-w-0 items-center gap-0 overflow-x-auto rounded-full border border-masar-border/80 bg-masar-card-elevated/60 p-1 [scrollbar-width:none] lg:flex"
         >
           {visibleRoutes.map((route) => {
             const isActive = isRouteActive(route.href);
@@ -124,7 +124,7 @@ export function Navbar() {
                 href={route.href}
                 aria-current={isActive ? "page" : undefined}
                 className={cn(
-                  "group relative inline-flex items-center gap-1.5 whitespace-nowrap rounded-full px-2.5 py-1.5 text-[13px] font-semibold transition-all xl:px-3.5",
+                  "group relative inline-flex shrink-0 items-center gap-1.5 whitespace-nowrap rounded-full px-2.5 py-1.5 text-[13px] font-semibold transition-all xl:px-3",
                   isActive
                     ? "teal-gradient-bg text-white"
                     : "text-masar-muted hover:bg-white hover:text-masar-text hover:shadow-xs",
@@ -155,7 +155,7 @@ export function Navbar() {
             className="inline-flex items-center gap-1.5 rounded-full border border-masar-border bg-white px-3 py-1.5 text-[11px] font-bold uppercase tracking-wide text-masar-text transition-colors hover:border-masar-primary/50 hover:text-masar-primary"
           >
             <Languages className="h-3.5 w-3.5 text-masar-primary" aria-hidden="true" />
-            <span>{locale === "en" ? tr("العربية") : "English"}</span>
+            <span>{locale === "en" ? "AR" : "EN"}</span>
           </button>
 
           <ThemeToggle />
@@ -208,7 +208,7 @@ export function Navbar() {
             className="inline-flex items-center gap-1 rounded-full border border-masar-border bg-white px-2.5 py-1.5 text-[11px] font-bold uppercase text-masar-text"
           >
             <Languages className="h-3.5 w-3.5 text-masar-primary" aria-hidden="true" />
-            <span>{locale === "en" ? tr("العربية") : "English"}</span>
+            <span>{locale === "en" ? "AR" : "EN"}</span>
           </button>
 
           <ThemeToggle />
