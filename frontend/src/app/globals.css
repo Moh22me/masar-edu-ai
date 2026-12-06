@@ -1,4 +1,5 @@
 @import "tailwindcss";
+@source "../";
 
 :root {
   /* Masar EDU — Academic Intelligence Design System */
@@ -474,7 +475,7 @@
  * ------------------------------------------------------------------ */
 
 :root[data-theme="dark"] {
-  --masar-bg: #070d17;
+  --masar-bg: #080f1a;
   --chart-axis: #93a6bd;
   --chart-grid: #22334a;
   --chart-tick: #dbe6f3;
@@ -482,9 +483,9 @@
   --chart-tooltip-border: #2b3d55;
   --chart-tooltip-text: #e9f0f9;
   --hero-motif-fade: #0c1626;
-  --masar-card: #0d1726;
-  --masar-card-elevated: #131f31;
-  --masar-border: #1e2c40;
+  --masar-card: #121d2b;
+  --masar-card-elevated: #1b2a3f;
+  --masar-border: #22334a;
   --masar-border-strong: #2b3d55;
   --masar-text: #e9f0f9;
   --masar-muted: #9aabc2;
@@ -664,4 +665,39 @@
 :root[data-theme="dark"] .from-emerald-50 {
   --tw-gradient-from: rgba(16, 185, 129, 0.22) !important;
   --tw-gradient-to: rgba(45, 212, 191, 0.12) !important;
+}
+
+
+/* ------------------------------------------------------------------ *
+ * Brand brain field
+ * The glowing wireframe brain sits behind the whole page as a background,
+ * never inside a card. Fades out toward the content so text stays legible.
+ * ------------------------------------------------------------------ */
+
+.masar-brain-field {
+  position: fixed;
+  inset: 0;
+  z-index: -1;
+  pointer-events: none;
+  background-image: url("/brand/masar-brain.png");
+  background-repeat: no-repeat;
+  background-position: right -8% top -12%;
+  background-size: clamp(680px, 86vw, 1320px);
+  opacity: 0.55;
+  mix-blend-mode: screen;
+  -webkit-mask-image: radial-gradient(ellipse 74% 66% at 70% 30%, #000 30%, rgba(0, 0, 0, 0.55) 62%, transparent 82%);
+  mask-image: radial-gradient(ellipse 74% 66% at 70% 30%, #000 30%, rgba(0, 0, 0, 0.55) 62%, transparent 82%);
+}
+
+:root[data-theme="light"] .masar-brain-field {
+  /* Screen blending only reads on the dark surface; the light theme keeps its wash. */
+  opacity: 0;
+}
+
+@media (max-width: 640px) {
+  .masar-brain-field {
+    background-position: right -34% top -6%;
+    background-size: 720px;
+    opacity: 0.3;
+  }
 }
