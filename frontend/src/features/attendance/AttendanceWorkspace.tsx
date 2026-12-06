@@ -4,8 +4,10 @@ import { IllustrativeBadge } from "@/components/ui";
 import { useAuth } from "@/features/auth/AuthContext";
 import { LecturerAttendancePanel } from "./LecturerAttendancePanel";
 import { StudentScannerPanel } from "./StudentScannerPanel";
+import { useLanguage } from "@/i18n/LanguageContext";
 
 export function AttendanceWorkspace() {
+  const { tr } = useLanguage();
   const { user, isMockMode } = useAuth();
 
   return (
@@ -14,7 +16,7 @@ export function AttendanceWorkspace() {
         <div className="flex justify-end">
           <IllustrativeBadge
             variant="synthetic"
-            label="Preview Mode · Connect Backend (NEXT_PUBLIC_USE_MOCKS=false) for Live Geofence"
+            label={tr("Preview Mode · Connect Backend (NEXT_PUBLIC_USE_MOCKS=false) for Live Geofence")}
           />
         </div>
       ) : null}

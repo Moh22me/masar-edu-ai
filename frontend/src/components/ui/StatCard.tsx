@@ -1,6 +1,9 @@
+"use client";
+
 import type { ReactNode } from "react";
 import { cn } from "@/lib/cn";
 import { GlassCard } from "./GlassCard";
+import { useLanguage } from "@/i18n/LanguageContext";
 
 export type StatDeltaTone = "positive" | "negative" | "neutral";
 export type StatAccent = "teal" | "indigo" | "violet" | "amber" | "rose" | "emerald";
@@ -62,6 +65,7 @@ export function StatCard({
   accent = "teal",
   className,
 }: StatCardProps) {
+  const { tr } = useLanguage();
   const tone: StatDeltaTone = delta?.tone ?? "neutral";
   const accentStyle = ACCENT_STYLES[accent];
 
@@ -81,7 +85,7 @@ export function StatCard({
 
       <div className="flex items-start justify-between gap-3">
         <span className="text-[11px] font-bold uppercase tracking-[0.09em] text-masar-muted text-start">
-          {label}
+          {tr(label)}
         </span>
         {icon ? (
           <div
@@ -107,13 +111,13 @@ export function StatCard({
               DELTA_TONE_STYLES[tone],
             )}
           >
-            {delta.value}
+            {tr(delta.value)}
           </span>
         ) : null}
       </div>
 
       {sublabel ? (
-        <p className="text-xs leading-relaxed text-masar-muted text-start">{sublabel}</p>
+        <p className="text-xs leading-relaxed text-masar-muted text-start">{tr(sublabel)}</p>
       ) : null}
     </GlassCard>
   );

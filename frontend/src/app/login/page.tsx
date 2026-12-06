@@ -1,5 +1,8 @@
+"use client";
+
 import { PageHeroBanner } from "@/components/layout";
 import { LoginForm } from "@/features/auth/LoginForm";
+import { useLanguage } from "@/i18n/LanguageContext";
 
 export default function LoginPage() {
   return (

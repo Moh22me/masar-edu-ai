@@ -11,6 +11,7 @@ import {
 import { USE_MOCKS, clearAuthToken, setAuthToken } from "@/services/apiClient";
 import { login as loginRequest, loginAsDemoRole } from "@/services/endpoints/authService";
 import type { AuthUser, LoginResponse, UserRole } from "@/types/api";
+import { useLanguage } from "@/i18n/LanguageContext";
 
 const AUTH_SESSION_STORAGE_KEY = "masar_edu_auth_session";
 

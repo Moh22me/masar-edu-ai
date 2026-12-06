@@ -191,9 +191,9 @@ export function PriorityBoardWorkspace() {
           <Sparkles className="mt-0.5 h-4 w-4 shrink-0 text-masar-primary" aria-hidden="true" />
           <p className="text-xs leading-relaxed text-masar-text">
             <strong className="text-masar-primary">{tr("Impact-First Ranking Proof:")}</strong>{" "}
-            <strong>Youssef El-Sayed</strong> (Final Year · <strong>30%</strong> fail chance in
+            <strong>{tr("Youssef El-Sayed")}</strong> (Final Year · <strong>30%</strong> fail chance in
             once-a-year <strong>CS 301</strong>) ranks at Priority <strong>86/100</strong>—above{" "}
-            <strong>Mariam Hassan</strong> (<strong>60%</strong> fail chance in every-term{" "}
+            <strong>{tr("Mariam Hassan")}</strong> (<strong>60%</strong> fail chance in every-term{" "}
             <strong>MA 201</strong>, Priority <strong>64/100</strong>).
           </p>
         </div>
@@ -204,7 +204,7 @@ export function PriorityBoardWorkspace() {
           error={error}
           onRetry={handleRetry}
           isEmpty={!isLoading && !error && filteredRows.length === 0}
-          emptyTitle="No matching students found"
+          emptyTitle={tr("No matching students found")}
           emptyDescription="Try clearing your search query or switching the risk level filter."
         >
           <GlassCard padding="none" className="overflow-hidden">

@@ -375,7 +375,7 @@ export function LecturerQuizPanel() {
                   >
                     <div className="flex items-center justify-between gap-2">
                       <span className="text-xs font-bold text-masar-text">
-                        Question {qIdx + 1}
+                        {tr("Question")} {qIdx + 1}
                       </span>
                       <div className="flex items-center gap-2">
                         <label className="text-xs text-masar-muted">{tr("Points:")}<input
@@ -437,7 +437,7 @@ export function LecturerQuizPanel() {
                             type="text"
                             value={opt}
                             onChange={(e) => updateOption(qIdx, optIdx, e.target.value)}
-                            placeholder={`Option ${optIdx + 1}`}
+                            placeholder={`${tr("Option")} ${optIdx + 1}`}
                             className="flex-1 rounded-xl border border-masar-border bg-white px-3 py-1.5 text-sm text-masar-text focus:border-masar-primary focus:outline-none"
                           />
                         </div>
@@ -487,7 +487,7 @@ export function LecturerQuizPanel() {
                             : "border-slate-200 bg-white text-slate-600"
                         }`}
                       >
-                        {qz.is_published ? "Published" : "Draft"}
+                        {qz.is_published ? tr("Published") : tr("Draft")}
                       </span>
                     </div>
 

@@ -1,7 +1,10 @@
+"use client";
+
 import type { ReactNode } from "react";
 import { AlertOctagon, Inbox, RefreshCw } from "lucide-react";
 import { cn } from "@/lib/cn";
 import { GlassCard } from "./GlassCard";
+import { useLanguage } from "@/i18n/LanguageContext";
 
 export interface DataStateWrapperProps {
   readonly isLoading?: boolean;
@@ -44,6 +47,7 @@ export function DataStateWrapper({
   children,
   className,
 }: DataStateWrapperProps) {
+  const { tr } = useLanguage();
   if (isLoading) {
     return (
       <div className={cn("w-full", className)}>
@@ -74,7 +78,7 @@ export function DataStateWrapper({
                 className="btn-outline inline-flex shrink-0 items-center justify-center gap-2 rounded-full px-4 py-2 text-sm font-semibold"
               >
                 <RefreshCw className="h-4 w-4" aria-hidden="true" />
-                <span>Retry</span>
+                <span>{tr("Retry")}</span>
               </button>
             ) : null}
           </div>

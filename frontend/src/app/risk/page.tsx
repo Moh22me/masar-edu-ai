@@ -1,6 +1,9 @@
+"use client";
+
 import { PageHeroBanner, RoleGuard } from "@/components/layout";
 import { PriorityBoardWorkspace } from "@/features/risk/PriorityBoardWorkspace";
 import { RiskExplainerAndFaq } from "@/features/risk/RiskExplainerAndFaq";
+import { useLanguage } from "@/i18n/LanguageContext";
 
 export default function RiskPage() {
   return (

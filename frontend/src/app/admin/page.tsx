@@ -1,6 +1,9 @@
+"use client";
+
 import { PageHeroBanner, RoleGuard } from "@/components/layout";
 import { AdminDashboardWorkspace } from "@/features/admin/AdminDashboardWorkspace";
 import { AdminFaq } from "@/features/admin/AdminFaq";
+import { useLanguage } from "@/i18n/LanguageContext";
 
 export default function AdminPage() {
   return (

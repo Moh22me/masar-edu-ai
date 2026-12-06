@@ -51,7 +51,7 @@ export function Footer() {
             </p>
           </div>
 
-          <nav aria-label="Footer navigation" className="flex flex-wrap gap-x-8 gap-y-2">
+          <nav aria-label={tr("Footer navigation")} className="flex flex-wrap gap-x-8 gap-y-2">
             {links.map((route) => (
               <Link
                 key={route.id}

@@ -1,5 +1,8 @@
+"use client";
+
 import type { ReactNode } from "react";
 import { cn } from "@/lib/cn";
+import { useLanguage } from "@/i18n/LanguageContext";
 
 export type GlassCardPadding = "none" | "sm" | "md" | "lg";
 export type GlassCardTone = "default" | "muted" | "ink";

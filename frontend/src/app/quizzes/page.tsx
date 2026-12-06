@@ -1,5 +1,8 @@
+"use client";
+
 import { PageHeroBanner, RoleGuard } from "@/components/layout";
 import { QuizzesWorkspace } from "@/features/quizzes/QuizzesWorkspace";
+import { useLanguage } from "@/i18n/LanguageContext";
 
 export default function QuizzesPage() {
   return (

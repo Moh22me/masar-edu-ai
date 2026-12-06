@@ -1,3 +1,5 @@
+"use client";
+
 import { AlertCircle, AlertTriangle, CheckCircle2, type LucideIcon } from "lucide-react";
 import { cn } from "@/lib/cn";
 import { useLanguage } from "@/i18n/LanguageContext";

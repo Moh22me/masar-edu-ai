@@ -1,5 +1,8 @@
+"use client";
+
 import { PageHeroBanner, RoleGuard } from "@/components/layout";
 import { AttendanceWorkspace } from "@/features/attendance/AttendanceWorkspace";
+import { useLanguage } from "@/i18n/LanguageContext";
 
 export default function AttendancePage() {
   return (

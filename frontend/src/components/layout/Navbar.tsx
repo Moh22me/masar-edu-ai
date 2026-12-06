@@ -47,7 +47,7 @@ function initials(name: string): string {
 export function Navbar() {
   const pathname = usePathname();
   const { user, isAuthenticated, logout } = useAuth();
-  const { locale, toggleLocale, t } = useLanguage();
+  const { locale, toggleLocale, t, tr } = useLanguage();
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
 
   useEffect(() => {
@@ -111,7 +111,7 @@ export function Navbar() {
 
         {/* Desktop navigation */}
         <nav
-          aria-label="Primary navigation"
+          aria-label={tr("Primary navigation")}
           className="hidden min-w-0 items-center gap-0 rounded-full border border-masar-border/80 bg-masar-card-elevated/60 p-1 lg:flex"
         >
           {visibleRoutes.map((route) => {
@@ -151,7 +151,7 @@ export function Navbar() {
           <button
             type="button"
             onClick={toggleLocale}
-            aria-label={locale === "en" ? "Switch to Arabic" : "Switch to English"}
+            aria-label={locale === "en" ? tr("Switch to Arabic") : tr("Switch to English")}
             className="inline-flex items-center gap-1.5 rounded-full border border-masar-border bg-white px-3 py-1.5 text-[11px] font-bold uppercase tracking-wide text-masar-text transition-colors hover:border-masar-primary/50 hover:text-masar-primary"
           >
             <Languages className="h-3.5 w-3.5 text-masar-primary" aria-hidden="true" />
@@ -171,7 +171,7 @@ export function Navbar() {
                   {initials(user.full_name)}
                 </span>
                 <span className="hidden max-w-[130px] truncate text-xs font-semibold text-masar-text xl:block">
-                  {user.full_name}
+                  {tr(user.full_name)}
                 </span>
                 <span className="rounded-full bg-masar-ink px-2 py-1 text-[10px] font-bold uppercase tracking-wide text-white">
                   {getRoleLabel(user.role)}
@@ -204,7 +204,7 @@ export function Navbar() {
           <button
             type="button"
             onClick={toggleLocale}
-            aria-label={locale === "en" ? "Switch to Arabic" : "Switch to English"}
+            aria-label={locale === "en" ? tr("Switch to Arabic") : tr("Switch to English")}
             className="inline-flex items-center gap-1 rounded-full border border-masar-border bg-white px-2.5 py-1.5 text-[11px] font-bold uppercase text-masar-text"
           >
             <Languages className="h-3.5 w-3.5 text-masar-primary" aria-hidden="true" />
@@ -217,7 +217,7 @@ export function Navbar() {
             type="button"
             onClick={() => setMobileMenuOpen((prev) => !prev)}
             aria-expanded={mobileMenuOpen}
-            aria-label="Toggle navigation menu"
+            aria-label={tr("Toggle navigation menu")}
             className="inline-flex h-9 w-9 items-center justify-center rounded-full border border-masar-border bg-white text-masar-text"
           >
             {mobileMenuOpen ? <X className="h-5 w-5" /> : <Menu className="h-5 w-5" />}
@@ -266,7 +266,7 @@ export function Navbar() {
             {isAuthenticated && user ? (
               <div className="flex items-center justify-between gap-3 rounded-2xl bg-masar-card-elevated/70 p-3">
                 <Link href="/login" className="min-w-0 text-start">
-                  <p className="truncate text-sm font-semibold text-masar-text">{user.full_name}</p>
+                  <p className="truncate text-sm font-semibold text-masar-text">{tr(user.full_name)}</p>
                   <p className="text-xs font-medium text-masar-primary">
                     {getRoleLabel(user.role)} · {t.nav.switchRole}
                   </p>

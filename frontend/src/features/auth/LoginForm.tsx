@@ -195,7 +195,7 @@ export function LoginForm() {
                 Active: {tr(user.full_name)}
               </p>
               <p className="truncate text-[11px] text-masar-muted">
-                {ROLE_METADATA[user.role].label} · {user.department}
+                {tr(ROLE_METADATA[user.role].label)} · {tr(user.department)}
               </p>
             </div>
             <button

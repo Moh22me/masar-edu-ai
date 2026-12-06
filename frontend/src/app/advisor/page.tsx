@@ -1,6 +1,9 @@
+"use client";
+
 import { PageHeroBanner, RoleGuard } from "@/components/layout";
 import { AdvisorChatWorkspace } from "@/features/advisor/AdvisorChatWorkspace";
 import { AdvisorFaq } from "@/features/advisor/AdvisorFaq";
+import { useLanguage } from "@/i18n/LanguageContext";
 
 export default function AdvisorPage() {
   return (

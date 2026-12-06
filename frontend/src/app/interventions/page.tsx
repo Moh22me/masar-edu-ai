@@ -1,7 +1,10 @@
+"use client";
+
 import { PageHeroBanner, RoleGuard } from "@/components/layout";
 import { InterventionsValueAndFaq } from "@/features/interventions/InterventionsValueAndFaq";
 import { InterventionsWorkspace } from "@/features/interventions/InterventionsWorkspace";
 import { LifecycleSteps } from "@/features/interventions/LifecycleSteps";
+import { useLanguage } from "@/i18n/LanguageContext";
 
 export default function InterventionsPage() {
   return (
