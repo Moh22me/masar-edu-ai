@@ -26,14 +26,16 @@ export default function RootLayout({ children }: RootLayoutProps) {
     <html
       lang="en"
       dir="ltr"
-      className="font-sans"
+      className="dark font-sans"
+      data-theme="dark"
       suppressHydrationWarning
     >
       <head>
-        <meta name="theme-color" content="#f5f7fc" />
+        <meta name="theme-color" content="#070d17" />
         <script dangerouslySetInnerHTML={{ __html: THEME_INIT_SCRIPT }} />
       </head>
       <body className="flex min-h-screen flex-col bg-transparent text-masar-text font-sans antialiased">
+        <div className="masar-brain-field" aria-hidden="true" />
         <ThemeProvider>
           <LanguageProvider>
             <AuthProvider>

@@ -26,12 +26,8 @@ interface ThemeContextValue {
 
 const ThemeContext = createContext<ThemeContextValue | null>(null);
 
-function systemMode(): ThemeMode {
-  if (typeof window === "undefined") {
-    return "light";
-  }
-  return window.matchMedia("(prefers-color-scheme: dark)").matches ? "dark" : "light";
-}
+/** Masar ships dark-first: the site opens in the dark theme unless the visitor picks light. */
+const DEFAULT_MODE: ThemeMode = "dark";
 
 function storedMode(): ThemeMode | null {
   if (typeof window === "undefined") {
@@ -61,26 +57,13 @@ export interface ThemeProviderProps {
 }
 
 export function ThemeProvider({ children }: ThemeProviderProps) {
-  // Server render matches the inline head script's default (light) to avoid hydration mismatch.
-  const [mode, setModeState] = useState<ThemeMode>("light");
+  // Server render matches the inline head script's default (dark) to avoid hydration mismatch.
+  const [mode, setModeState] = useState<ThemeMode>(DEFAULT_MODE);
 
   useEffect(() => {
-    const initial = storedMode() ?? systemMode();
+    const initial = storedMode() ?? DEFAULT_MODE;
     setModeState(initial);
     applyMode(initial);
-
-    const media = window.matchMedia("(prefers-color-scheme: dark)");
-    const handleSystemChange = (event: MediaQueryListEvent) => {
-      if (storedMode()) {
-        return;
-      }
-      const next: ThemeMode = event.matches ? "dark" : "light";
-      setModeState(next);
-      applyMode(next);
-    };
-
-    media.addEventListener("change", handleSystemChange);
-    return () => media.removeEventListener("change", handleSystemChange);
   }, []);
 
   const setMode = useCallback((next: ThemeMode) => {
@@ -114,4 +97,4 @@ export function useTheme(): ThemeContextValue {
 }
 
 /** Runs before first paint so a stored dark preference never flashes light. */
-export const THEME_INIT_SCRIPT = `(function(){try{var s=localStorage.getItem('${STORAGE_KEY}');var d=s?s==='dark':window.matchMedia('(prefers-color-scheme: dark)').matches;var r=document.documentElement;r.dataset.theme=d?'dark':'light';r.classList.toggle('dark',d);r.style.colorScheme=d?'dark':'light';}catch(e){}})();`;
+export const THEME_INIT_SCRIPT = `(function(){try{var s=localStorage.getItem('${STORAGE_KEY}');var d=s?s==='dark':true;var r=document.documentElement;r.dataset.theme=d?'dark':'light';r.classList.toggle('dark',d);r.style.colorScheme=d?'dark':'light';}catch(e){}})();`;
