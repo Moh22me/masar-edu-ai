@@ -109,7 +109,7 @@ export function AuditTrailDrawer({ intervention, onClose }: AuditTrailDrawerProp
 
                 <div className="flex items-center gap-1.5 text-xs text-masar-text">
                   <User className="h-3.5 w-3.5 text-masar-muted" aria-hidden="true" />
-                  <span className="font-medium">{entry.actor_name}</span>
+                  <span className="font-medium">{tr(entry.actor_name)}</span>
                   <span className="rounded-full border border-masar-border bg-masar-bg/70 px-2 py-0.5 text-[10px] uppercase text-masar-muted">
                     {entry.actor_role}
                   </span>
@@ -117,7 +117,7 @@ export function AuditTrailDrawer({ intervention, onClose }: AuditTrailDrawerProp
 
                 {entry.note ? (
                   <p className="rounded-lg border border-masar-border/70 bg-masar-bg/65 p-2.5 text-xs leading-relaxed text-masar-muted text-start">
-                    {entry.note}
+                    {tr(entry.note)}
                   </p>
                 ) : null}
               </GlassCard>

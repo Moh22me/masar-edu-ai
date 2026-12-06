@@ -281,7 +281,7 @@ export function LecturerQuizPanel() {
                   >
                     {courses.map((c) => (
                       <option key={c.id} value={c.id}>
-                        {c.code} — {c.name}
+                        {c.code} — {tr(c.name)}
                       </option>
                     ))}
                   </select>

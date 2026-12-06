@@ -151,7 +151,7 @@ export function AdvisorMessageCard({
 
               return (
                 <button
-                  key={`${source.document_title}-${source.page_number}`}
+                  key={`${tr(source.document_title)}-${source.page_number}`}
                   type="button"
                   onClick={() => setActiveSource(isSelected ? null : source)}
                   className={cn(
@@ -163,7 +163,7 @@ export function AdvisorMessageCard({
                 >
                   <FileText className="h-3 w-3 shrink-0" aria-hidden="true" />
                   <span>
-                    {source.document_title} · Page {source.page_number}
+                    {tr(source.document_title)} · Page {source.page_number}
                   </span>
                 </button>
               );

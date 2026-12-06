@@ -242,7 +242,7 @@ export function PriorityBoardWorkspace() {
                         )}
                       >
                         <td className="px-4 py-3.5 align-top">
-                          <div className="font-medium text-masar-text">{item.student_name}</div>
+                          <div className="font-medium text-masar-text">{tr(item.student_name)}</div>
                           <div className="mt-0.5 flex flex-wrap items-center gap-1.5 text-xs text-masar-muted">
                             <span>Year {item.academic_year}</span>
                             {item.is_final_year ? (
@@ -253,7 +253,7 @@ export function PriorityBoardWorkspace() {
 
                         <td className="px-4 py-3.5 align-top">
                           <div className="font-medium text-masar-text">{item.course_code}</div>
-                          <div className="mt-0.5 text-xs text-masar-muted">{item.course_name}</div>
+                          <div className="mt-0.5 text-xs text-masar-muted">{tr(item.course_name)}</div>
                           {item.is_once_a_year ? (
                             <span className="mt-1 inline-block rounded-full border border-risk-medium/30 bg-risk-medium/10 px-2 py-0.5 text-[10px] font-medium text-risk-medium">{tr("Once-a-Year")}</span>
                           ) : null}
@@ -288,7 +288,7 @@ export function PriorityBoardWorkspace() {
                         <td className="px-4 py-3.5 align-top">
                           <div className="flex items-start justify-between gap-2">
                             <p className="max-w-xs text-xs leading-relaxed text-masar-muted">
-                              {item.why_it_matters}
+                              {tr(item.why_it_matters)}
                             </p>
                             <ChevronRight
                               className="mt-0.5 h-4 w-4 shrink-0 text-masar-primary rtl:rotate-180"

@@ -25,9 +25,9 @@ export function FormulaStrip({ selectedStudent }: FormulaStripProps) {
             <span>
               Inspecting:{" "}
               <strong className="font-semibold text-masar-text">
-                {selectedStudent.student_name}
+                {tr(selectedStudent.student_name)}
               </strong>{" "}
-              · {selectedStudent.course_code} ({selectedStudent.course_name})
+              · {selectedStudent.course_code} ({tr(selectedStudent.course_name)})
             </span>
             <RiskBadge level={selectedStudent.risk_level} size="sm" />
           </div>

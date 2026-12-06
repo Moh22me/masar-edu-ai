@@ -394,7 +394,7 @@ export function StudentScannerPanel() {
                 {history.map((item) => (
                   <tr key={item.id}>
                     <td className="py-3 pe-4 font-semibold text-masar-text">
-                      {item.course_code} — {item.course_name}
+                      {item.course_code} — {tr(item.course_name)}
                     </td>
                     <td className="py-3 pe-4">
                       <AttendanceStatusBadge status={item.status} />

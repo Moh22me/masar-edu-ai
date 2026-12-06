@@ -264,7 +264,7 @@ export function AdminDashboardWorkspace() {
                               <p className="font-heading text-sm font-semibold text-masar-text">
                                 {row.masked_id}
                               </p>
-                              <p className="text-xs text-masar-muted">{row.cohort_label}</p>
+                              <p className="text-xs text-masar-muted">{tr(row.cohort_label)}</p>
                             </td>
                             <td className="px-4 py-3.5 align-top">
                               <p className="font-medium text-masar-text">{row.course_code}</p>

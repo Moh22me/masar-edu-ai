@@ -192,7 +192,7 @@ export function LoginForm() {
           <div className="flex items-center justify-between gap-3 rounded-2xl border border-masar-primary/20 bg-gradient-to-r from-teal-50 to-cyan-50/60 px-4 py-3">
             <div className="min-w-0 text-start">
               <p className="truncate text-xs font-semibold text-masar-text">
-                Active: {user.full_name}
+                Active: {tr(user.full_name)}
               </p>
               <p className="truncate text-[11px] text-masar-muted">
                 {ROLE_METADATA[user.role].label} · {user.department}
@@ -261,7 +261,7 @@ export function LoginForm() {
                     </div>
                     <div className="min-w-0">
                       <p className="font-heading text-sm font-bold text-masar-text">{tr(meta.label)}</p>
-                      <p className="truncate text-[11px] text-masar-muted">{demoUser.full_name}</p>
+                      <p className="truncate text-[11px] text-masar-muted">{tr(demoUser.full_name)}</p>
                     </div>
                   </div>
 

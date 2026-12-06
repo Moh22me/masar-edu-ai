@@ -319,7 +319,7 @@ export function LecturerAttendancePanel() {
                   >
                     {courses.map((c) => (
                       <option key={c.id} value={c.id}>
-                        {c.code} — {c.name} ({c.enrolled_count} enrolled)
+                        {c.code} — {tr(c.name)} ({c.enrolled_count} enrolled)
                       </option>
                     ))}
                   </select>

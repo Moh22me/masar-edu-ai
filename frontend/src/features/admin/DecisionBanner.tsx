@@ -39,9 +39,9 @@ export function DecisionBanner({ decision }: DecisionBannerProps) {
             />
           </div>
 
-          <h3 className="font-heading text-xl font-bold text-masar-text">{decision.title}</h3>
+          <h3 className="font-heading text-xl font-bold text-masar-text">{tr(decision.title)}</h3>
           <p className="max-w-3xl text-sm leading-relaxed text-masar-muted">
-            {decision.description}
+            {tr(decision.description)}
           </p>
           <p className="text-xs font-medium text-masar-cyan">{decision.expected_impact_note}</p>
         </div>

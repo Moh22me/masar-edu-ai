@@ -98,7 +98,7 @@ export function ShapImpactDrawer({ student, isOpen, onClose }: ShapImpactDrawerP
       className="fixed inset-0 z-50 flex justify-end bg-masar-ink/40 backdrop-blur-xs"
       role="dialog"
       aria-modal="true"
-      aria-label={`SHAP and impact details for ${student.student_name}`}
+      aria-label={`SHAP and impact details for ${tr(student.student_name)}`}
     >
       {/* Backdrop click to close */}
       <button
@@ -115,12 +115,12 @@ export function ShapImpactDrawer({ student, isOpen, onClose }: ShapImpactDrawerP
           <div className="space-y-1 text-start">
             <div className="flex flex-wrap items-center gap-2">
               <h2 className="font-heading text-xl font-bold text-masar-text">
-                {student.student_name}
+                {tr(student.student_name)}
               </h2>
               <RiskBadge level={student.risk_level} size="sm" />
             </div>
             <p className="text-xs text-masar-muted">
-              {student.course_code} — {student.course_name} · {student.department} · Year{" "}
+              {student.course_code} — {tr(student.course_name)} · {student.department} · Year{" "}
               {student.academic_year}
             </p>
           </div>

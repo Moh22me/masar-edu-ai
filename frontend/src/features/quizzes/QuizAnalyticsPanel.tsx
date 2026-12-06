@@ -152,7 +152,7 @@ export function QuizAnalyticsPanel({ analytics }: QuizAnalyticsPanelProps) {
                 {analytics.student_results.map((row) => (
                   <tr key={row.submission_id}>
                     <td className="py-3 pe-4">
-                      <p className="font-semibold text-masar-text">{row.student_name}</p>
+                      <p className="font-semibold text-masar-text">{tr(row.student_name)}</p>
                       <p className="text-xs text-masar-muted">{row.student_email}</p>
                     </td>
                     <td className="py-3 pe-4 font-semibold text-masar-text">

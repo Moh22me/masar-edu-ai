@@ -148,7 +148,7 @@ export function InterventionsWorkspace() {
       );
       replaceCase(result.intervention);
       setFeedbackBanner(
-        `Approved intervention for ${item.student_name} (${item.course_code}). Audit entry recorded.`,
+        `Approved intervention for ${tr(item.student_name)} (${item.course_code}). Audit entry recorded.`,
       );
     } catch (err: unknown) {
       setError(err instanceof Error ? err.message : "Failed to approve intervention.");
@@ -190,7 +190,7 @@ export function InterventionsWorkspace() {
       );
       replaceCase(result.intervention);
       setFeedbackBanner(
-        `Follow-up completed for ${item.student_name}: Risk ${result.intervention.risk_before} → ${result.intervention.risk_after}.`,
+        `Follow-up completed for ${tr(item.student_name)}: Risk ${result.intervention.risk_before} → ${result.intervention.risk_after}.`,
       );
     } catch (err: unknown) {
       setError(err instanceof Error ? err.message : "Failed to run follow-up check.");
@@ -317,9 +317,9 @@ export function InterventionsWorkspace() {
                     >
                       {/* Student & Course */}
                       <td className="px-4 py-4 align-top">
-                        <p className="font-medium text-masar-text">{item.student_name}</p>
+                        <p className="font-medium text-masar-text">{tr(item.student_name)}</p>
                         <p className="mt-0.5 text-xs text-masar-muted">
-                          {item.course_code} — {item.course_name}
+                          {item.course_code} — {tr(item.course_name)}
                         </p>
                       </td>
 
@@ -345,7 +345,7 @@ export function InterventionsWorkspace() {
                       {/* Recommended Action */}
                       <td className="max-w-xs px-4 py-4 align-top space-y-2">
                         <p className="text-xs leading-relaxed text-masar-text/95">
-                          {item.recommended_action}
+                          {tr(item.recommended_action)}
                         </p>
                         {item.status === "rejected" && item.rejection_reason ? (
                           <p className="rounded-lg border border-risk-high/30 bg-risk-high/10 px-2.5 py-1.5 text-[11px] text-risk-high">
@@ -362,7 +362,7 @@ export function InterventionsWorkspace() {
                             STATUS_BADGE_STYLES[item.status],
                           )}
                         >
-                          {item.status}
+                          {tr(item.status)}
                         </span>
 
                         <div className="text-xs">

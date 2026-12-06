@@ -62,7 +62,7 @@ export function AdvisorChatWorkspace() {
   const scopedStudentId = user?.role === "student" ? user.id : "stu-2023-0412";
   const scopedLabel =
     user?.role === "student"
-      ? `Scoped to your student profile (${user.full_name})`
+      ? `Scoped to your student profile (${tr(user.full_name)})`
       : "Previewing student profile (Youssef El-Sayed · Level 4)";
 
   const [messages, setMessages] = useState<readonly ChatThreadMessage[]>([WELCOME_MESSAGE]);
@@ -209,7 +209,7 @@ export function AdvisorChatWorkspace() {
               return (
                 <div key={msg.id} className="flex justify-end gap-2.5">
                   <div className="max-w-[85%] rounded-2xl border border-masar-primary/35 bg-masar-primary/15 px-4 py-3 text-sm text-masar-text text-start">
-                    {msg.text}
+                    {tr(msg.text ?? "")}
                   </div>
                   <div
                     className="flex h-8 w-8 shrink-0 items-center justify-center rounded-full border border-masar-border bg-masar-card text-masar-cyan"
