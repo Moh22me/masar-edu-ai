@@ -255,7 +255,7 @@ export function InterventionsWorkspace() {
                     : "text-masar-muted hover:bg-white/80 hover:text-masar-text",
                 )}
               >
-                <span>{tab.label}</span>
+                <span>{tr(tab.label)}</span>
                 <span
                   className={cn(
                     "rounded-full px-1.5 py-0.5 text-[10px] font-bold",
@@ -338,7 +338,7 @@ export function InterventionsWorkspace() {
                           )}
                         >
                           <Clock className="h-3 w-3" aria-hidden="true" />
-                          <span>{urgency.label}</span>
+                          <span>{tr(urgency.label)}</span>
                         </span>
                       </td>
 

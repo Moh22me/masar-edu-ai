@@ -288,6 +288,14 @@ export const AR_TEXT: Record<string, string> = {
   "to unlock role-scoped academic views.": "لفتح الواجهات الأكاديمية حسب دورك.",
   "Demo / Synthetic Data": "بيانات تجريبية / اصطناعية",
   "Illustrative Estimate": "تقدير توضيحي",
+  "Pending": "معلّق",
+  "Approved": "معتمد",
+  "Done": "منفّذ",
+  "Rejected": "مرفوض",
+  "Immediate < 48h": "فوري — أقل من 48 ساعة",
+  "Within 1 Week": "خلال أسبوع",
+  "Monitor": "متابعة",
+  "Switch tabs to view Pending, Approved, Done, or Rejected cases.": "بدّل التبويبات لعرض الحالات المعلّقة أو المعتمدة أو المنفّذة أو المرفوضة.",
 };
 
 export function translateText(locale: Locale, text: string): string {

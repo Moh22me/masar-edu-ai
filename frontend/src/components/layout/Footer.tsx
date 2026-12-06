@@ -10,6 +10,20 @@ export function Footer() {
   const { tr } = useLanguage();
   const { t } = useLanguage();
 
+  const navLabel = (id: string, fallback: string): string => {
+    const byId: Record<string, string | undefined> = {
+      home: t.nav.home,
+      risk: t.nav.risk,
+      interventions: t.nav.interventions,
+      advisor: t.nav.advisor,
+      admin: t.nav.admin,
+      attendance: t.nav.attendance,
+      quizzes: t.nav.quizzes,
+      "ai-lab": t.nav.aiLab,
+    };
+    return byId[id] ?? tr(fallback);
+  };
+
   const links = NAV_ROUTES.filter((route) =>
     ["home", "risk", "advisor", "ai-lab"].includes(route.id),
   );
@@ -44,7 +58,7 @@ export function Footer() {
                 href={route.href}
                 className="text-xs font-semibold text-masar-muted transition-colors hover:text-masar-primary"
               >
-                {tr(route.label)}
+                {navLabel(route.id, route.label)}
               </Link>
             ))}
           </nav>
