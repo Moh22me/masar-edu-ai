@@ -1,5 +1,5 @@
 const puppeteer=require('puppeteer-core');
-const BASE='https://masar-dark-preview.onrender.com';
+const BASE=process.env.BASE||'https://masar-dark-preview.onrender.com';
 const plan=[
  ["en",null,"/","home-en-light-phone"],
  ["ar",null,"/","home-ar-light-phone"],
